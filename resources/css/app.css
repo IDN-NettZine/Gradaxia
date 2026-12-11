@@ -1,0 +1,108 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+/* ========================================
+   GRADEXIA DESIGN TOKENS
+======================================== */
+
+@theme {
+    /* Brand Colors */
+    --color-primary: #08bdb5;
+    --color-deep-teal: #087f83;
+    --color-soft-mint: #e8f8f6;
+
+    /* Neutral Colors */
+    --color-background: #f8fafa;
+    --color-surface: #ffffff;
+    --color-text-main: #182b30;
+    --color-text-muted: #6b7d82;
+    --color-border: #e7ecec;
+
+    /* Status Colors */
+    --color-success: #16a36a;
+    --color-warning: #e9a23b;
+    --color-danger: #dc5555;
+
+    /* Typography */
+    --font-heading: "Plus Jakarta Sans", sans-serif;
+    --font-sans: "Inter", sans-serif;
+}
+
+/* ========================================
+   GLOBAL CSS VARIABLES
+======================================== */
+
+:root {
+    color-scheme: light;
+
+    --gradexia-primary: #08bdb5;
+    --gradexia-deep-teal: #087f83;
+    --gradexia-soft-mint: #e8f8f6;
+
+    --gradexia-background: #f8fafa;
+    --gradexia-surface: #ffffff;
+    --gradexia-text: #182b30;
+    --gradexia-muted: #6b7d82;
+    --gradexia-border: #e7ecec;
+
+    --gradexia-radius-sm: 8px;
+    --gradexia-radius-md: 12px;
+    --gradexia-radius-lg: 18px;
+    --gradexia-radius-xl: 24px;
+
+    --gradexia-shadow: 0 8px 30px rgba(24, 43, 48, 0.05);
+}
+
+/* ========================================
+   GLOBAL BASE STYLES
+======================================== */
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background-color: var(--gradexia-background);
+        color: var(--gradexia-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+        color: var(--gradexia-text);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+}
