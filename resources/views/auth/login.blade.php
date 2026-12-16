@@ -25,7 +25,7 @@
             <div class="flex items-center justify-between">
                 <a href="/" class="inline-flex items-center">
                     {{-- Ganti gambar di: public/images/logo-gradexia.png --}}
-                    <img src="{{ asset('images/logo-gradexia.png') }}" alt="Gradexia" class="h-10 w-auto object-contain">
+                    <img src="{{ asset('img/Logo.png') }}" alt="Gradexia" class="h-10 w-auto object-contain">
                 </a>
 
                 <div class="flex items-center gap-2 text-xs sm:text-sm text-gray-500">
@@ -45,7 +45,7 @@
                         Login
                     </span>
                     <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">
-                        Selamat datang kembali 👋
+                        Selamat datang kembali 
                     </h2>
                     <p class="text-sm text-gray-500 mt-2 leading-relaxed">
                         Masuk ke akun kamu untuk lanjut belanja dan jualan di kampus.
@@ -212,7 +212,7 @@
                         Marketplace khusus mahasiswa
                     </span>
                     <h1 class="text-4xl font-extrabold leading-tight tracking-tight max-w-md">
-                        Jual beli kebutuhan kuliah jadi <span class="text-[#7CF2EC]">lebih mudah.</span>
+                        Jual beli kebutuhan kuliah jadi <span class="text-[#FFF]">lebih mudah.</span>
                     </h1>
                     <p class="text-white/75 text-sm mt-4 max-w-sm leading-relaxed">
                         Temukan buku, alat tulis, elektronik, dan barang preloved dari sesama mahasiswa di kampusmu.
