@@ -2,7 +2,7 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8">   
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar - Gradexia</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -25,7 +25,7 @@
             <div class="flex items-center justify-between">
                 <a href="/" class="inline-flex items-center">
                     {{-- Ganti gambar di: public/images/logo-gradexia.png --}}
-                    <img src="{{ asset('images/logo-gradexia.png') }}" alt="Gradexia" class="h-10 w-auto object-contain">
+                    <img src="{{ asset('img/Logo.png') }}" alt="Gradexia" class="h-10 w-auto object-contain">
                 </a>
 
                 <div class="flex items-center gap-2 text-xs sm:text-sm text-gray-500">
@@ -40,12 +40,8 @@
             <div class="w-full max-w-sm mx-auto my-8">
 
                 <div class="mb-6">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#08BDB5]/10 text-[#087F83] text-[11px] font-semibold tracking-wide uppercase mb-4">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#08BDB5]"></span>
-                        Daftar
-                    </span>
-                    <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">
-                        Buat akun baru ✨
+                    <h2 class="text-3xl font-bold text-gray-900 tracking-tight">
+                        Buat akun baru
                     </h2>
                     <p class="text-sm text-gray-500 mt-2 leading-relaxed">
                         Bergabung dengan komunitas marketplace mahasiswa.
@@ -233,13 +229,9 @@
 
             {{-- Footer --}}
             <div class="flex items-center justify-between text-xs text-gray-400">
+                <!-- flex items-center gap-1.5 text-gray-500 font-medium -->
                 <span>&copy; {{ date('Y') }} Gradexia</span>
-                <div class="flex items-center gap-1.5 text-gray-500 font-medium">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                    </svg>
-                    <span>ID</span>
-                </div>
+                
             </div>
         </div>
 
@@ -258,8 +250,8 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-[#7CF2EC] animate-pulse"></span>
                         Gratis &amp; cuma butuh 1 menit
                     </span>
-                    <h1 class="text-4xl font-extrabold leading-tight tracking-tight max-w-md">
-                        Satu akun untuk semua transaksi <span class="text-[#7CF2EC]">di kampus.</span>
+                    <h1 class="text-4xl font-bold leading-tight tracking-tight max-w-md">
+                        Satu akun untuk semua transaksi <span class="text-[#FFF]">di kampus.</span>
                     </h1>
                     <p class="text-white/75 text-sm mt-4 max-w-sm leading-relaxed">
                         Beli perlengkapan kuliah atau mulai jualan, semuanya dari satu tempat.

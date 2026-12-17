@@ -40,10 +40,6 @@
             <div class="w-full max-w-sm mx-auto my-10">
 
                 <div class="mb-8">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#08BDB5]/10 text-[#087F83] text-[11px] font-semibold tracking-wide uppercase mb-4">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#08BDB5]"></span>
-                        Login
-                    </span>
                     <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">
                         Selamat datang kembali 
                     </h2>
@@ -191,7 +187,6 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                     </svg>
-                    <span>ID</span>
                 </div>
             </div>
         </div>
