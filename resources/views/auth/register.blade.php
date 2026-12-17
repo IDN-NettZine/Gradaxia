@@ -18,7 +18,7 @@
 
     <div class="w-full max-w-6xl bg-white rounded-[2rem] shadow-2xl shadow-[#087F83]/10 overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[700px] border border-gray-100">
 
-        {{-- ========== FORM SIDE ========== --}}
+        {{--  FORM SIDE  --}}
         <div class="flex flex-col justify-between p-6 sm:p-10 lg:p-14">
 
             {{-- Top bar --}}

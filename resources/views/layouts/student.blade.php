@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body class="min-h-screen">
 
     <div class="min-h-screen">
@@ -18,7 +19,7 @@
             <div class="flex h-16 items-center justify-between px-5 lg:px-8">
 
                 <a href="{{ route('account.dashboard') }}"
-                   class="font-heading text-2xl font-extrabold tracking-tight text-deep-teal">
+                    class="font-heading text-2xl font-extrabold tracking-tight text-deep-teal">
                     Gradexia<span class="text-primary">.</span>
                 </a>
 
@@ -26,13 +27,10 @@
                     <button type="button"
                         class="rounded-xl p-2 text-text-muted transition hover:bg-soft-mint hover:text-deep-teal"
                         aria-label="Notifikasi">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="21" height="21" viewBox="0 0 24 24"
-                             fill="none" stroke="currentColor"
-                             stroke-width="1.8" stroke-linecap="round"
-                             stroke-linejoin="round">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                            <path d="M10 21h4"/>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                            <path d="M10 21h4" />
                         </svg>
                     </button>
 
@@ -43,7 +41,8 @@
                         <p class="text-xs text-text-muted">Mahasiswa</p>
                     </div>
 
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-soft-mint font-bold text-deep-teal">
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-full bg-soft-mint font-bold text-deep-teal">
                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
                 </div>
@@ -63,25 +62,25 @@
                 <nav class="space-y-1">
 
                     <a href="{{ route('account.dashboard') }}"
-                       class="flex items-center gap-3 rounded-xl bg-soft-mint px-4 py-3 text-sm font-semibold text-deep-teal">
+                        class="flex items-center gap-3 rounded-xl bg-soft-mint px-4 py-3 text-sm font-semibold text-deep-teal">
                         <span>▦</span>
                         Dashboard
                     </a>
 
                     <a href="#"
-                       class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
+                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
                         <span>◈</span>
                         Marketplace
                     </a>
 
                     <a href="#"
-                       class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
+                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
                         <span>▤</span>
                         Transaksi
                     </a>
 
                     <a href="#"
-                       class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
+                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
                         <span>✉</span>
                         Pesan
                     </a>
@@ -94,10 +93,18 @@
 
                 <nav class="space-y-1">
 
+                    {{-- Profil Saya --}}
                     <a href="{{ route('account.profile.edit') }}"
-                       class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
+                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
                         <span>◉</span>
                         Profil Saya
+                    </a>
+
+                    {{-- Verifikasi Mahasiswa --}}
+                    <a href="{{ route('account.verification') }}"
+                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-text-muted transition hover:bg-background hover:text-deep-teal">
+                        <span>✓</span>
+                        Verifikasi Mahasiswa
                     </a>
 
                 </nav>
@@ -127,4 +134,5 @@
     </div>
 
 </body>
+
 </html>

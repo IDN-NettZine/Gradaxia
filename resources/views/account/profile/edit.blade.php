@@ -1,174 +1,234 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.student')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Mahasiswa - Gradexia</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+@section('title', 'Profil Mahasiswa')
 
-<body class="min-h-screen bg-[#F8FAFA] text-[#182B30]">
+@section('content')
 
-    <nav class="border-b border-gray-200 bg-white px-6 py-4">
-        <div class="mx-auto max-w-4xl">
-            <a href="{{ route('account.dashboard') }}"
-                class="text-xl font-bold text-[#087F83]">
-                Gradexia
-            </a>
+    {{-- Page Heading --}}
+    <div class="mb-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-deep-teal">
+            Pengaturan Akun
+        </p>
+
+        <h1 class="mt-2 font-heading text-3xl font-extrabold text-text-main">
+            Profil Mahasiswa
+        </h1>
+
+        <p class="mt-2 text-sm text-text-muted">
+            Kelola informasi pribadi dan akademik akun Gradexia kamu.
+        </p>
+    </div>
+
+
+    {{-- Success Notification --}}
+    @if (session('success'))
+        <div class="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+            <span class="font-bold">✓</span>
+            {{ session('success') }}
         </div>
-    </nav>
+    @endif
 
-    <main class="mx-auto max-w-4xl px-6 py-10">
 
-        <div class="mb-8">
-            <p class="text-sm font-medium text-[#087F83]">
-                PENGATURAN AKUN
+    {{-- Validation Errors --}}
+    @if ($errors->any())
+        <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            <p class="mb-2 font-bold">
+                Ada data yang perlu diperbaiki:
             </p>
 
-            <h1 class="mt-2 text-3xl font-bold">
-                Profil Mahasiswa
-            </h1>
-
-            <p class="mt-2 text-gray-500">
-                Lengkapi informasi akademik agar akun Gradexia
-                memiliki identitas mahasiswa yang jelas.
-            </p>
-        </div>
-
-        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-
-            @if ($errors->any())
-            <div class="mb-6 rounded-lg bg-red-50 p-4 text-sm text-red-700">
-                <p class="mb-2 font-semibold">
-                    Ada data yang perlu diperbaiki:
-                </p>
-
-                <ul class="list-inside list-disc">
-                    @foreach ($errors->all() as $error)
+            <ul class="list-inside list-disc space-y-1">
+                @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-            @endif
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-            <form action="{{ route('account.profile.update') }}"
-                method="POST">
 
-                @csrf
-                @method('PUT')
+    <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
 
-                <div class="space-y-6">
+        {{-- Main Form --}}
+        <div class="xl:col-span-2">
 
-                    <div>
-                        <label class="mb-2 block text-sm font-semibold">
-                            Nama Mahasiswa
-                        </label>
+            <x-ui.card padding="lg">
 
-                        <input type="text"
-                            value="{{ auth()->user()->name }}"
-                            disabled
-                            class="w-full rounded-lg border border-gray-200 bg-gray-100 px-4 py-3 text-gray-500">
-                    </div>
+                <div class="mb-7">
+                    <h2 class="font-heading text-lg font-bold">
+                        Informasi Mahasiswa
+                    </h2>
 
-                    <div>
-                        <label class="mb-2 block text-sm font-semibold">
-                            NIM
-                        </label>
+                    <p class="mt-1 text-sm text-text-muted">
+                        Pastikan informasi yang kamu masukkan benar.
+                    </p>
+                </div>
 
-                        <input type="text"
-                            name="student_number"
-                            value="{{ old('student_number', $profile?->student_number) }}"
-                            placeholder="Masukkan NIM"
-                            required
-                            class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#08BDB5]">
+                <form action="{{ route('account.profile.update') }}" method="POST">
 
-                    </div>
+                    @csrf
+                    @method('PUT')
 
-                    <div>
-                        <label class="mb-2 block text-sm font-semibold">
-                            Program Studi
-                        </label>
+                    <div class="space-y-6">
 
-                        <select name="study_program_id"
-                            required
-                            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#08BDB5]">
+                        {{-- Nama --}}
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-text-main">
+                                Nama Lengkap
+                            </label>
 
-                            <option value="">Pilih Program Studi</option>
+                            <input type="text" value="{{ auth()->user()->name }}" disabled
+                                class="w-full cursor-not-allowed rounded-xl border border-border bg-gray-100 px-4 py-3 text-sm text-text-muted" />
 
-                            @foreach ($studyPrograms->groupBy('department.name') as $departmentName => $programs)
+                            <p class="text-xs text-text-muted">
+                                Nama berasal dari informasi akun dan tidak dapat diubah di sini.
+                            </p>
+                        </div>
 
-                            <optgroup label="{{ $departmentName }}">
 
-                                @foreach ($programs as $program)
+                        {{-- NIM --}}
+                        <x-ui.input label="Nomor Induk Mahasiswa (NIM)" name="student_number"
+                            placeholder="Masukkan NIM kamu" :value="$profile?->student_number" required />
 
-                                <option value="{{ $program->id }}"
-                                    @selected(old( 'study_program_id' ,
-                                    $profile?->study_program_id
-                                    ) == $program->id)>
 
-                                    {{ $program->name }}
-                                    ({{ $program->degree }})
+                        {{-- Program Studi --}}
+                        <div class="space-y-2">
 
-                                </option>
+                            <label for="study_program_id" class="block text-sm font-semibold text-text-main">
+                                Program Studi
+                                <span class="text-danger">*</span>
+                            </label>
 
+                            <select id="study_program_id" name="study_program_id" required
+                                class="w-full rounded-xl border bg-white px-4 py-3 text-sm text-text-main transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-soft-mint
+                                {{ $errors->has('study_program_id') ? 'border-danger' : 'border-border' }}">
+
+                                <option value="">Pilih Program Studi</option>
+
+                                @foreach ($studyPrograms->groupBy('department.name') as $departmentName => $programs)
+                                    <optgroup label="{{ $departmentName }}">
+
+                                        @foreach ($programs as $program)
+                                            <option value="{{ $program->id }}" @selected(old('study_program_id', $profile?->study_program_id) == $program->id)>
+                                                {{ $program->name }}
+                                                @if ($program->degree)
+                                                    ({{ $program->degree }})
+                                                @endif
+                                            </option>
+                                        @endforeach
+
+                                    </optgroup>
                                 @endforeach
 
-                            </optgroup>
+                            </select>
 
-                            @endforeach
+                            @error('study_program_id')
+                                <p class="text-xs text-danger">{{ $message }}</p>
+                            @enderror
 
-                        </select>
+                        </div>
+
+
+                        {{-- Phone --}}
+                        <x-ui.input label="Nomor Telepon" name="phone" type="tel" placeholder="Contoh: 08xxxxxxxxxx"
+                            :value="$profile?->phone" hint="Gunakan nomor telepon yang masih aktif." />
+
+
+                        {{-- Enrollment Year --}}
+                        <x-ui.input label="Tahun Masuk" name="enrollment_year" type="number" placeholder="Contoh: 2026"
+                            :value="$profile?->enrollment_year" />
+
                     </div>
 
-                    <div>
-                        <label class="mb-2 block text-sm font-semibold">
-                            Nomor Telepon
-                        </label>
 
-                        <input type="tel"
-                            name="phone"
-                            value="{{ old('phone', $profile?->phone) }}"
-                            placeholder="Contoh: 08xxxxxxxxxx"
-                            class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#08BDB5]">
+                    {{-- Actions --}}
+                    <div class="mt-8 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
+
+                        <a href="{{ route('account.dashboard') }}"
+                            class="rounded-xl border border-border px-6 py-3 text-center text-sm font-semibold text-text-main transition hover:bg-background">
+                            Kembali
+                        </a>
+
+                        <x-ui.button type="submit">
+                            Simpan Perubahan
+                        </x-ui.button>
+
                     </div>
 
-                    <div>
-                        <label class="mb-2 block text-sm font-semibold">
-                            Tahun Masuk
-                        </label>
+                </form>
 
-                        <input type="number"
-                            name="enrollment_year"
-                            value="{{ old('enrollment_year', $profile?->enrollment_year) }}"
-                            placeholder="Contoh: 2026"
-                            min="2000"
-                            max="{{ date('Y') + 1 }}"
-                            class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#08BDB5]">
-                    </div>
-
-                </div>
-
-                <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-
-                    <a href="{{ route('account.dashboard') }}"
-                        class="rounded-lg border border-gray-300 px-6 py-3 text-center font-medium hover:bg-gray-50">
-                        Kembali
-                    </a>
-
-                    <button type="submit"
-                        class="rounded-lg bg-[#087F83] px-6 py-3 font-semibold text-white transition hover:bg-[#06696D]">
-                        Simpan Profil
-                    </button>
-
-                </div>
-
-            </form>
+            </x-ui.card>
 
         </div>
 
-    </main>
 
-</body>
+        {{-- Profile Summary --}}
+        <div class="space-y-6">
 
-</html>
+            <x-ui.card>
+
+                <div class="flex items-center gap-3">
+
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-full bg-soft-mint font-heading text-xl font-bold text-deep-teal">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+
+                    <div class="min-w-0">
+                        <h3 class="truncate font-heading font-bold text-text-main">
+                            {{ auth()->user()->name }}
+                        </h3>
+
+                        <p class="text-xs text-text-muted">
+                            Mahasiswa Gradexia
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="mt-6 border-t border-border pt-5">
+
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-semibold text-text-main">
+                            Kelengkapan Profil
+                        </p>
+
+                        <p class="text-sm font-bold text-deep-teal">
+                            {{ $profileProgress }}%
+                        </p>
+                    </div>
+
+                    <div class="mt-3 h-2 overflow-hidden rounded-full bg-gray-100">
+                        <div class="h-full rounded-full bg-primary transition-all duration-500"
+                            style="width: {{ $profileProgress }}%"></div>
+                    </div>
+
+                    <p class="mt-3 text-xs leading-relaxed text-text-muted">
+                        {{ $completedFields }} dari 4 informasi profil sudah dilengkapi.
+                    </p>
+
+                </div>
+
+            </x-ui.card>
+
+
+            <x-ui.card>
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-soft-mint text-deep-teal">
+                    <span class="text-lg">ⓘ</span>
+                </div>
+
+                <h3 class="mt-4 font-heading font-bold text-text-main">
+                    Mengapa profil perlu dilengkapi?
+                </h3>
+
+                <p class="mt-2 text-sm leading-relaxed text-text-muted">
+                    Informasi akademik membantu Gradexia mengenali identitas mahasiswa dan mendukung aktivitas marketplace
+                    di lingkungan kampus.
+                </p>
+
+            </x-ui.card>
+
+        </div>
+
+    </div>
+
+@endsection

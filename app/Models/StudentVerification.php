@@ -16,6 +16,12 @@ class StudentVerification extends Model
         'admin_id',
         'reviewed_at',
         'rejection_reason',
+
+        // OTP Email Verification
+        'campus_email_otp_hash',
+        'campus_email_otp_expires_at',
+        'campus_email_otp_sent_at',
+        'campus_email_otp_attempts',
     ];
 
     protected function casts(): array
@@ -23,6 +29,9 @@ class StudentVerification extends Model
         return [
             'campus_email_verified_at' => 'datetime',
             'reviewed_at' => 'datetime',
+            'campus_email_otp_expires_at' => 'datetime',
+            'campus_email_otp_sent_at' => 'datetime',
+            'campus_email_otp_attempts' => 'integer',
         ];
     }
 

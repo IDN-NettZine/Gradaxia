@@ -9,25 +9,41 @@ use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
 {
-
     public function edit(Request $request)
     {
-        if (!$request->user()) {
-            return redirect()->route('login');
-        }
+        $user = $request->user();
 
-        $profile = $request->user()->studentProfile;
+        $profile = $user->studentProfile;
 
         $studyPrograms = StudyProgram::with('department')
             ->orderBy('name')
             ->get();
 
+        // Menghitung kelengkapan profil
+        $completedFields = 0;
+
+        if ($profile) {
+            $fields = [
+                $profile->student_number,
+                $profile->study_program_id,
+                $profile->phone,
+                $profile->enrollment_year,
+            ];
+
+            $completedFields = collect($fields)
+                ->filter(fn($value) => !is_null($value) && $value !== '')
+                ->count();
+        }
+
+        $profileProgress = (int) (($completedFields / 4) * 100);
+
         return view('account.profile.edit', compact(
             'profile',
-            'studyPrograms'
+            'studyPrograms',
+            'profileProgress',
+            'completedFields'
         ));
     }
-
 
     public function update(Request $request)
     {
@@ -67,7 +83,7 @@ class ProfileController extends Controller
         );
 
         return redirect()
-            ->route('account.dashboard')
+            ->route('account.profile.edit')
             ->with('success', 'Profil mahasiswa berhasil disimpan.');
     }
 }
