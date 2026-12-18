@@ -21,22 +21,18 @@ class StudentVerificationController extends Controller
     {
         $verification = $request->user()->studentVerification;
 
-        return view('account.verification.index', compact(
-            'verification'
-        ));
+        return view('account.verification.index', compact('verification'));
     }
 
     /**
      * Mengirim pengajuan verifikasi dan OTP.
      */
+
     public function store(Request $request)
     {
         $user = $request->user();
 
-        $campus = Campus::where(
-            'slug',
-            'politeknik-caltex-riau'
-        )->firstOrFail();
+        $campus = Campus::where('slug', 'politeknik-caltex-riau')->firstOrFail();
 
         if (empty($campus->email_domain)) {
             return back()->withErrors([
@@ -48,89 +44,78 @@ class StudentVerificationController extends Controller
 
         $emailDomain = preg_quote($campus->email_domain, '/');
 
-        $validated = $request->validate([
-            'campus_email' => [
-                'required',
-                'email',
-                'max:255',
-                'regex:/^[^@\s]+@' . $emailDomain . '$/i',
-                Rule::unique('student_verifications', 'campus_email')
-                    ->ignore($verification?->id),
-            ],
+        $validated = $request->validate(
+            [
+                'campus_email' => ['required', 'email', 'max:255', 'regex:/^[^@\s]+@' . $emailDomain . '$/i', Rule::unique('student_verifications', 'campus_email')->ignore($verification?->id)],
 
-            'ktm' => [
-                $verification?->ktm_path ? 'nullable' : 'required',
-                'file',
-                'mimes:jpg,jpeg,png,pdf',
-                'max:5120',
+                'ktm' => [$verification?->status === 'rejected' || !$verification?->ktm_path ? 'required' : 'nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
             ],
-        ], [
-            'campus_email.regex' => 'Gunakan email mahasiswa dengan domain @' . $campus->email_domain . '.',
-            'campus_email.unique' => 'Email kampus ini sudah digunakan akun lain.',
-            'ktm.required' => 'Silakan unggah KTM terlebih dahulu.',
-            'ktm.mimes' => 'Format KTM harus JPG, PNG, atau PDF.',
-            'ktm.max' => 'Ukuran file KTM maksimal 5 MB.',
-        ]);
+            [
+                'campus_email.regex' => 'Gunakan email mahasiswa dengan domain @' . $campus->email_domain . '.',
+                'campus_email.unique' => 'Email kampus ini sudah digunakan akun lain.',
+                'ktm.required' => 'Silakan unggah KTM terlebih dahulu.',
+                'ktm.mimes' => 'Format KTM harus JPG, PNG, atau PDF.',
+                'ktm.max' => 'Ukuran file KTM maksimal 5 MB.',
+            ],
+        );
 
         $newEmail = strtolower($validated['campus_email']);
         $oldEmail = $verification?->campus_email;
 
         $emailChanged = $oldEmail !== $newEmail;
+        $mustResubmit = $verification?->status === 'rejected';
 
         $data = [
             'campus_email' => $newEmail,
         ];
 
-        // Email berubah: konfirmasi harus diulang.
+        // Email berubah: verifikasi email harus diulang.
         if ($emailChanged) {
             $data['campus_email_verified_at'] = null;
-            $data['status'] = 'pending';
-            $data['admin_id'] = null;
-            $data['reviewed_at'] = null;
-            $data['rejection_reason'] = null;
         }
 
-        // Upload KTM baru.
         $oldKtmPath = null;
+        $newPath = null;
 
+        // Simpan KTM baru jika diunggah.
         if ($request->hasFile('ktm')) {
-            $newPath = $request->file('ktm')
-                ->store('student-verifications/ktm', 'local');
+            $newPath = $request->file('ktm')->store('student-verifications/ktm', 'local');
 
             $data['ktm_path'] = $newPath;
-
             $oldKtmPath = $verification?->ktm_path;
+        }
 
-            // Dokumen baru berarti perlu pemeriksaan ulang.
+        // Pengajuan baru atau pengajuan ulang.
+        if ($emailChanged || $request->hasFile('ktm') || $mustResubmit) {
             $data['status'] = 'pending';
             $data['admin_id'] = null;
             $data['reviewed_at'] = null;
             $data['rejection_reason'] = null;
         }
 
-        $verification = $user->studentVerification()->updateOrCreate(
-            ['user_id' => $user->id],
-            $data
-        );
+        // Simpan perubahan ke database.
+        $verification = $user->studentVerification()->updateOrCreate(['user_id' => $user->id], $data);
 
-        // Hapus KTM lama setelah data baru tersimpan.
-        if ($oldKtmPath && $request->hasFile('ktm')) {
+        // Hapus KTM lama setelah data baru berhasil tersimpan.
+        if ($oldKtmPath && $newPath) {
             Storage::disk('local')->delete($oldKtmPath);
         }
 
-        // Email yang sudah diverifikasi tidak perlu OTP lagi.
+        // Jika email masih terverifikasi, tidak perlu OTP.
         if ($verification->campus_email_verified_at) {
-            return redirect()
-                ->route('account.verification')
-                ->with('success', 'Data verifikasi berhasil diperbarui.');
+            return redirect()->route('account.verification')->with('success', 'Pengajuan ulang berhasil dikirim dan menunggu pemeriksaan admin.');
         }
 
-        // Buat dan kirim OTP.
-        $this->sendOtp($verification);
+        // Kirim OTP jika email belum diverifikasi.
+        if (!$this->sendOtp($verification)) {
+            return redirect()
+                ->route('account.verification')
+                ->withErrors([
+                    'otp' => 'OTP belum dapat dikirim. Tunggu beberapa saat atau coba lagi nanti.',
+                ]);
+        }
 
-        return redirect()
-            ->route('account.verification')
-            ->with('success', 'Kode OTP berhasil dikirim ke email kampus kamu.');
+        return redirect()->route('account.verification')->with('success', 'Kode OTP berhasil dikirim ke email kampus kamu.');
     }
 
     /**
@@ -138,12 +123,15 @@ class StudentVerificationController extends Controller
      */
     public function verifyOtp(Request $request)
     {
-        $request->validate([
-            'otp' => ['required', 'digits:6'],
-        ], [
-            'otp.required' => 'Masukkan kode OTP.',
-            'otp.digits' => 'Kode OTP harus terdiri dari 6 angka.',
-        ]);
+        $request->validate(
+            [
+                'otp' => ['required', 'digits:6'],
+            ],
+            [
+                'otp.required' => 'Masukkan kode OTP.',
+                'otp.digits' => 'Kode OTP harus terdiri dari 6 angka.',
+            ],
+        );
 
         $verification = $request->user()->studentVerification;
 
@@ -154,10 +142,7 @@ class StudentVerificationController extends Controller
         }
 
         if ($verification->campus_email_verified_at) {
-            return back()->with(
-                'success',
-                'Email kampus sudah terverifikasi.'
-            );
+            return back()->with('success', 'Email kampus sudah terverifikasi.');
         }
 
         // Maksimal 5 kali percobaan.
@@ -168,10 +153,7 @@ class StudentVerificationController extends Controller
         }
 
         // Periksa masa berlaku OTP.
-        if (
-            !$verification->campus_email_otp_expires_at ||
-            $verification->campus_email_otp_expires_at->isPast()
-        ) {
+        if (!$verification->campus_email_otp_expires_at || $verification->campus_email_otp_expires_at->isPast()) {
             return back()->withErrors([
                 'otp' => 'Kode OTP sudah kedaluwarsa. Silakan minta kode baru.',
             ]);
@@ -198,9 +180,7 @@ class StudentVerificationController extends Controller
             'campus_email_otp_attempts' => 0,
         ]);
 
-        return redirect()
-            ->route('account.verification')
-            ->with('success', 'Email kampus berhasil diverifikasi!');
+        return redirect()->route('account.verification')->with('success', 'Email kampus berhasil diverifikasi!');
     }
 
     /**
@@ -217,16 +197,11 @@ class StudentVerificationController extends Controller
         }
 
         if ($verification->campus_email_verified_at) {
-            return back()->with(
-                'success',
-                'Email kampus sudah terverifikasi.'
-            );
+            return back()->with('success', 'Email kampus sudah terverifikasi.');
         }
 
-        $key = 'resend-otp:' . $request->user()->id;
-
-        // Maksimal satu pengiriman setiap 60 detik.
-        if (RateLimiter::tooManyAttempts($key, 1)) {
+        if (!$this->sendOtp($verification)) {
+            $key = 'resend-otp:' . $request->user()->id;
             $seconds = RateLimiter::availableIn($key);
 
             return back()->withErrors([
@@ -234,23 +209,25 @@ class StudentVerificationController extends Controller
             ]);
         }
 
-        RateLimiter::hit($key, 60);
-
-        $this->sendOtp($verification);
-
-        return back()->with(
-            'success',
-            'Kode OTP baru berhasil dikirim.'
-        );
+        return back()->with('success', 'Kode OTP berhasil dikirim.');
     }
 
     /**
      * Generate, simpan, dan kirim OTP.
      */
-    private function sendOtp($verification): void
+    private function sendOtp($verification): bool
     {
+        $key = 'resend-otp:' . $verification->user_id;
+
+        // Maksimal satu pengiriman setiap 60 detik.
+        if (RateLimiter::tooManyAttempts($key, 1)) {
+            return false;
+        }
+
+        // Generate OTP enam digit.
         $otp = (string) random_int(100000, 999999);
 
+        // Simpan hash OTP.
         $verification->update([
             'campus_email_otp_hash' => Hash::make($otp),
             'campus_email_otp_expires_at' => now()->addMinutes(5),
@@ -258,7 +235,27 @@ class StudentVerificationController extends Controller
             'campus_email_otp_attempts' => 0,
         ]);
 
-        Mail::to($verification->campus_email)
-            ->send(new CampusEmailOtpMail($otp));
+        // Terapkan cooldown sebelum pengiriman.
+        RateLimiter::hit($key, 60);
+
+        try {
+            Mail::to($verification->campus_email)->send(new CampusEmailOtpMail($otp));
+
+            return true;
+        } catch (\Throwable $e) {
+            // Jika email gagal dikirim, batalkan cooldown.
+            RateLimiter::clear($key);
+
+            $verification->update([
+                'campus_email_otp_hash' => null,
+                'campus_email_otp_expires_at' => null,
+                'campus_email_otp_sent_at' => null,
+                'campus_email_otp_attempts' => 0,
+            ]);
+
+            report($e);
+
+            return false;
+        }
     }
 }

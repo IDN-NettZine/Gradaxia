@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\StudentVerification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Notifications\StudentVerificationStatusNotification;
 
 class VerificationController extends Controller
 {
@@ -79,26 +80,14 @@ class VerificationController extends Controller
      */
     public function approve(StudentVerification $verification)
     {
-        // Pastikan pengajuan masih menunggu pemeriksaan.
         abort_unless($verification->status === 'pending', 403);
 
-        // Email kampus wajib sudah diverifikasi.
         if (!$verification->campus_email_verified_at) {
-            return back()->with(
-                'error',
-                'Email kampus belum diverifikasi.'
-            );
+            return back()->with('error', 'Email kampus belum diverifikasi.');
         }
 
-        // Pastikan dokumen KTM tersedia.
-        if (
-            !$verification->ktm_path ||
-            !Storage::disk('local')->exists($verification->ktm_path)
-        ) {
-            return back()->with(
-                'error',
-                'Dokumen KTM tidak ditemukan.'
-            );
+        if (!$verification->ktm_path || !Storage::disk('local')->exists($verification->ktm_path)) {
+            return back()->with('error', 'Dokumen KTM tidak ditemukan.');
         }
 
         $verification->update([
@@ -108,11 +97,11 @@ class VerificationController extends Controller
             'rejection_reason' => null,
         ]);
 
-        return redirect()
-            ->route('admin.verifications.show', $verification->id)
-            ->with('success', 'Pengajuan verifikasi berhasil disetujui.');
-    }
+        // Kirim notifikasi kepada mahasiswa.
+        $verification->user->notify(new StudentVerificationStatusNotification('approved'));
 
+        return redirect()->route('admin.verifications.show', $verification->id)->with('success', 'Pengajuan verifikasi berhasil disetujui.');
+    }
 
     /**
      * Menolak pengajuan verifikasi KTM.
@@ -120,12 +109,7 @@ class VerificationController extends Controller
     public function reject(Request $request, StudentVerification $verification)
     {
         $validated = $request->validate([
-            'rejection_reason' => [
-                'required',
-                'string',
-                'min:10',
-                'max:1000',
-            ],
+            'rejection_reason' => ['required', 'string', 'min:10', 'max:1000'],
         ]);
 
         abort_unless($verification->status === 'pending', 403);
@@ -137,8 +121,9 @@ class VerificationController extends Controller
             'rejection_reason' => $validated['rejection_reason'],
         ]);
 
-        return redirect()
-            ->route('admin.verifications.show', $verification->id)
-            ->with('success', 'Pengajuan verifikasi berhasil ditolak.');
+        // Kirim notifikasi beserta alasan penolakan.
+        $verification->user->notify(new StudentVerificationStatusNotification('rejected', $validated['rejection_reason']));
+
+        return redirect()->route('admin.verifications.show', $verification->id)->with('success', 'Pengajuan verifikasi berhasil ditolak.');
     }
 }

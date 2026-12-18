@@ -162,9 +162,27 @@
                         {{ $verification?->ktm_path ? 'Dokumen sudah diunggah' : 'Belum ada dokumen KTM' }}
                     </p>
 
-                    <p
-                        class="mt-2 text-xs font-semibold {{ $verification?->ktm_path ? 'text-emerald-600' : 'text-amber-600' }}">
-                        {{ $verification?->ktm_path ? 'Menunggu hasil pemeriksaan' : 'Belum diunggah' }}
+                    <p class="mt-2 text-xs font-semibold
+                                        @if ($verificationStatus === 'approved') text-emerald-600
+                                        @elseif ($verificationStatus === 'rejected')
+                                            text-red-600
+                                        @else
+                                        text-amber-600 @endif">
+
+                        @if (!$verification?->ktm_path)
+                            Belum diunggah
+                        @elseif ($verificationStatus === 'approved')
+                            Dokumen telah disetujui
+                        @elseif ($verificationStatus === 'rejected')
+                            Dokumen perlu diperbaiki
+                        @elseif ($verificationStatus === 'pending' && $emailVerified)
+                            Menunggu pemeriksaan admin
+                        @elseif ($verificationStatus === 'pending')
+                            Menunggu verifikasi email
+                        @else
+                            Dokumen sudah diunggah
+                        @endif
+
                     </p>
 
                 </div>

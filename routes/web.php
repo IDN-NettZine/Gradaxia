@@ -12,6 +12,7 @@ use App\Http\Controllers\Account\StudentVerificationController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\VerificationController;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\Account\NotificationController;
 
 // ==========================================
 // GOOGLE AUTHENTICATION
@@ -71,6 +72,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/account/verification/otp', [StudentVerificationController::class, 'verifyOtp'])->name('account.verification.otp');
 
     Route::post('/account/verification/otp/resend', [StudentVerificationController::class, 'resendOtp'])->name('account.verification.otp.resend');
+
+    // Notifikasi Mahasiswa
+    Route::get('/account/notifications', [NotificationController::class, 'index'])->name('account.notifications.index');
+
+    Route::post('/account/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('account.notifications.read');
+
+    Route::post('/account/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('account.notifications.read-all');
 });
 
 // ==========================================

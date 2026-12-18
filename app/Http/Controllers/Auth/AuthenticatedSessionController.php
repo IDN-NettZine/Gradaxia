@@ -29,7 +29,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('account.dashboard'));
+        $user = Auth::user();
+
+        // Arahkan admin ke dashboard admin.
+        if ($user->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // Arahkan mahasiswa ke dashboard mahasiswa.
+        return redirect()->route('account.dashboard');
     }
 
     public function destroy(Request $request)

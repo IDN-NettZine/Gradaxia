@@ -11,7 +11,7 @@
             STUDENT MANAGEMENT
         </div>
 
-        <h1 class="text-2xl font-extrabold">
+        <h1 class="text-2xl font-extrabold text-[#182B30]">
             Verifikasi Mahasiswa
         </h1>
 
@@ -20,19 +20,17 @@
         </p>
     </div>
 
-
     {{-- SEARCH AND FILTER --}}
     <div class="bg-white border border-[#E7ECEC] rounded-2xl p-5 mb-5">
 
-        <form action="{{ route('admin.verifications.index') }}" method="GET" class="flex flex-col md:flex-row gap-3">
+        <form action="{{ route('admin.verifications.index') }}" method="GET" class="flex flex-col md:flex-row gap-4">
 
             <div class="flex-1">
                 <label class="block text-xs font-semibold text-[#6B7D82] mb-2">
                     Cari mahasiswa
                 </label>
 
-                <input type="text" name="search" value="{{ $search }}"
-                    placeholder="Cari nama, NIM, atau email kampus..."
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama, NIM, atau email kampus..."
                     class="w-full rounded-xl border border-[#E7ECEC] px-4 py-3 text-sm focus:border-[#08BDB5] focus:ring-2 focus:ring-[#08BDB5]/10 outline-none">
             </div>
 
@@ -44,15 +42,19 @@
                 <select name="status"
                     class="w-full rounded-xl border border-[#E7ECEC] px-4 py-3 text-sm bg-white outline-none focus:border-[#08BDB5]">
                     <option value="">Semua Status</option>
+
                     <option value="not_submitted" @selected($status === 'not_submitted')>
                         Belum Diajukan
                     </option>
+
                     <option value="pending" @selected($status === 'pending')>
                         Menunggu Review
                     </option>
+
                     <option value="approved" @selected($status === 'approved')>
                         Disetujui
                     </option>
+
                     <option value="rejected" @selected($status === 'rejected')>
                         Ditolak
                     </option>
@@ -72,16 +74,15 @@
             </div>
 
         </form>
-
     </div>
-
 
     {{-- VERIFICATION TABLE --}}
     <div class="bg-white border border-[#E7ECEC] rounded-2xl overflow-hidden">
 
+        {{-- TABLE HEADER --}}
         <div class="px-6 py-5 border-b border-[#E7ECEC] flex items-center justify-between">
             <div>
-                <h3 class="font-bold text-base">
+                <h3 class="font-bold text-base text-[#182B30]">
                     Daftar Pengajuan
                 </h3>
 
@@ -95,18 +96,36 @@
             </span>
         </div>
 
-
+        {{-- TABLE --}}
         <div class="overflow-x-auto">
 
-            <table class="w-full text-left">
+            <table class="w-full min-w-[1000px] text-left">
 
                 <thead class="bg-[#F8FAFA]">
                     <tr>
-                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">MAHASISWA</th>
-                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">NIM</th>
-                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">EMAIL KAMPUS</th>
-                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">STATUS EMAIL</th>
-                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">STATUS KTM</th>
+                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">
+                            MAHASISWA
+                        </th>
+
+                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">
+                            NIM
+                        </th>
+
+                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">
+                            EMAIL KAMPUS
+                        </th>
+
+                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">
+                            STATUS EMAIL
+                        </th>
+
+                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">
+                            STATUS KTM
+                        </th>
+
+                        <th class="px-6 py-4 text-xs font-bold text-[#6B7D82]">
+                            AKSI
+                        </th>
                     </tr>
                 </thead>
 
@@ -126,14 +145,12 @@
                                 </div>
                             </td>
 
-
                             {{-- NIM --}}
                             <td class="px-6 py-4">
                                 <span class="text-sm text-[#52666A]">
                                     {{ $verification->user?->studentProfile?->student_number ?? '-' }}
                                 </span>
                             </td>
-
 
                             {{-- EMAIL --}}
                             <td class="px-6 py-4">
@@ -142,50 +159,53 @@
                                 </span>
                             </td>
 
-
                             {{-- EMAIL STATUS --}}
                             <td class="px-6 py-4">
-
                                 @if ($verification->campus_email_verified_at)
                                     <span
-                                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#E6F7ED] text-[#15945C] text-xs font-semibold">
+                                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#E6F7ED] text-[#15945C] text-xs font-semibold whitespace-nowrap">
                                         Terverifikasi
                                     </span>
                                 @else
                                     <span
-                                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#FFF3E2] text-[#C48424] text-xs font-semibold">
+                                        class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#FFF3E2] text-[#C48424] text-xs font-semibold whitespace-nowrap">
                                         Belum Terverifikasi
                                     </span>
                                 @endif
-
                             </td>
-
 
                             {{-- KTM STATUS --}}
                             <td class="px-6 py-4">
-
                                 @if ($verification->status === 'approved')
                                     <span
-                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#E6F7ED] text-[#15945C] text-xs font-semibold">
+                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#E6F7ED] text-[#15945C] text-xs font-semibold whitespace-nowrap">
                                         Disetujui
                                     </span>
                                 @elseif ($verification->status === 'rejected')
                                     <span
-                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#FDECEC] text-[#D44D4D] text-xs font-semibold">
+                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#FDECEC] text-[#D44D4D] text-xs font-semibold whitespace-nowrap">
                                         Ditolak
                                     </span>
                                 @elseif ($verification->status === 'pending')
                                     <span
-                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#FFF3E2] text-[#C48424] text-xs font-semibold">
+                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#FFF3E2] text-[#C48424] text-xs font-semibold whitespace-nowrap">
                                         Menunggu Review
                                     </span>
                                 @else
                                     <span
-                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#F0F2F2] text-[#718184] text-xs font-semibold">
+                                        class="inline-flex px-3 py-1.5 rounded-lg bg-[#F0F2F2] text-[#718184] text-xs font-semibold whitespace-nowrap">
                                         Belum Diajukan
                                     </span>
                                 @endif
+                            </td>
 
+                            {{-- ACTION --}}
+                            <td class="px-6 py-4">
+                                <a href="{{ route('admin.verifications.show', $verification->id) }}"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E8F8F6] text-[#087F83] text-xs font-bold hover:bg-[#D3F1ED] transition whitespace-nowrap">
+                                    Detail
+                                    <span>→</span>
+                                </a>
                             </td>
 
                         </tr>
@@ -193,7 +213,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="5" class="px-6 py-16 text-center">
+                            <td colspan="6" class="px-6 py-16 text-center">
 
                                 <div class="text-3xl mb-3">⌕</div>
 
@@ -215,13 +235,18 @@
 
         </div>
 
-
         {{-- PAGINATION --}}
-        @if ($verifications->hasPages())
-            <div class="px-6 py-5 border-t border-[#E7ECEC]">
+        <div class="px-6 py-5 border-t border-[#E7ECEC] flex items-center justify-between">
+            <p class="text-xs text-[#89999C]">
+                Menampilkan {{ $verifications->firstItem() ?? 0 }}
+                - {{ $verifications->lastItem() ?? 0 }}
+                dari {{ $verifications->total() }} data
+            </p>
+
+            @if ($verifications->hasPages())
                 {{ $verifications->links() }}
-            </div>
-        @endif
+            @endif
+        </div>
 
     </div>
 
