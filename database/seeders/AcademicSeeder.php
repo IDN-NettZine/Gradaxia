@@ -16,7 +16,7 @@ class AcademicSeeder extends Seeder
             ['slug' => 'politeknik-caltex-riau'],
             [
                 'name' => 'Politeknik Caltex Riau',
-                'email_domain' => null,
+                'email_domain' => 'mahasiswa.pcr.ac.id',
                 'address' => null,
                 'is_active' => true,
             ]

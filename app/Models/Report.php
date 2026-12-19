@@ -14,6 +14,10 @@ class Report extends Model
         'reportable_id',
         'reason',
         'description',
+        'status',
+        'admin_id',
+        'admin_notes',
+        'reviewed_at',
     ];
 
     protected function casts(): array

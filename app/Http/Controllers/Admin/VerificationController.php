@@ -52,9 +52,16 @@ class VerificationController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        $stats = [
+            'total' => StudentVerification::count(),
+            'approved' => StudentVerification::where('status', 'approved')->count(),
+            'pending' => StudentVerification::where('status', 'pending')->count(),
+            'rejected' => StudentVerification::where('status', 'rejected')->count(),
+        ];
+
         return view(
             'admin.verifications.index',
-            compact('verifications', 'search', 'status')
+            compact('verifications', 'search', 'status', 'stats')
         );
     }
 

@@ -17,13 +17,34 @@ class AuthenticatedSessionController extends Controller
     public function store(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'Masukkan email atau NIM kamu.',
         ]);
 
-        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+        $loginInput = trim($credentials['email']);
+        $remember = $request->boolean('remember');
+
+        if (filter_var($loginInput, FILTER_VALIDATE_EMAIL)) {
+            $authenticated = Auth::attempt([
+                'email' => strtolower($loginInput),
+                'password' => $credentials['password'],
+            ], $remember);
+        } else {
+            $userByNim = \App\Models\User::whereHas('studentProfile', function ($query) use ($loginInput) {
+                $query->where('student_number', $loginInput);
+            })->first();
+
+            $authenticated = $userByNim && Auth::attempt([
+                'email' => $userByNim->email,
+                'password' => $credentials['password'],
+            ], $remember);
+        }
+
+        if (!$authenticated) {
             throw ValidationException::withMessages([
-                'email' => 'Email atau password yang kamu masukkan salah.',
+                'email' => 'Email/NIM atau password yang kamu masukkan salah.',
             ]);
         }
 
@@ -33,11 +54,11 @@ class AuthenticatedSessionController extends Controller
 
         // Arahkan admin ke dashboard admin.
         if ($user->role === 'admin') {
-            return redirect()->route('admin.dashboard');
+            return redirect()->intended(route('admin.dashboard'));
         }
 
-        // Arahkan mahasiswa ke dashboard mahasiswa.
-        return redirect()->route('account.dashboard');
+        // Arahkan mahasiswa kembali ke halaman tujuan sebelumnya, atau ke marketplace.
+        return redirect()->intended(route('marketplace.index'));
     }
 
     public function destroy(Request $request)
@@ -47,6 +68,6 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('marketplace.index');
     }
 }

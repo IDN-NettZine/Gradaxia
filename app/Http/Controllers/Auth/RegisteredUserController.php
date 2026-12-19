@@ -34,6 +34,7 @@ class RegisteredUserController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('account.dashboard');
+        return redirect()->route('marketplace.index')
+            ->with('success', 'Akun berhasil dibuat! Selamat datang di Gradexia.');
     }
 }

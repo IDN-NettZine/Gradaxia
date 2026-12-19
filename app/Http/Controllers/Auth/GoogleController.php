@@ -48,7 +48,12 @@ class GoogleController extends Controller
         }
 
         Auth::login($user, true);
+        request()->session()->regenerate();
 
-        return redirect()->intended('/');
+        if ($user->role === 'admin') {
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        return redirect()->intended(route('marketplace.index'));
     }
 }

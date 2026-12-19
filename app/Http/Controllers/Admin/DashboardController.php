@@ -147,9 +147,9 @@ class DashboardController extends Controller
 
         $ordersByDate = Order::query()
             ->whereBetween('created_at', [$startDate, $endDate])
-            ->selectRaw('DATE(created_at) as order_date, COUNT(*) as total')
-            ->groupBy(DB::raw('DATE(created_at)'))
-            ->pluck('total', 'order_date');
+            ->get(['created_at'])
+            ->groupBy(fn ($order) => $order->created_at->format('Y-m-d'))
+            ->map->count();
 
         $ordersChart = collect(range(0, 6))->map(function ($day) use ($startDate, $ordersByDate) {
             $date = $startDate->copy()->addDays($day);
@@ -172,12 +172,9 @@ class DashboardController extends Controller
 
         $usersByMonth = User::whereIn('role', ['buyer', 'seller'])
             ->where('created_at', '>=', $growthStart)
-            ->selectRaw("
-                DATE_FORMAT(created_at, '%Y-%m') as user_month,
-                COUNT(*) as total
-            ")
-            ->groupBy('user_month')
-            ->pluck('total', 'user_month');
+            ->get(['created_at'])
+            ->groupBy(fn ($user) => $user->created_at->format('Y-m'))
+            ->map->count();
 
         $userGrowthChart = collect(range(0, 5))->map(function ($month) use ($growthStart, $usersByMonth) {
             $date = $growthStart->copy()->addMonths($month);

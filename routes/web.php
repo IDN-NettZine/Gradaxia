@@ -25,6 +25,7 @@ use App\Http\Controllers\Account\OrderController;
 use App\Http\Controllers\Account\ChatController;
 use App\Http\Controllers\Account\ReviewController;
 use App\Http\Controllers\Account\ReportController;
+use App\Http\Controllers\Account\FavoriteController;
 
 // ==========================================
 // ADMIN CONTROLLERS
@@ -53,12 +54,11 @@ Route::get('/auth/google/callback', [GoogleController::class, 'callback'])
     ->name('google.callback');
 
 // ==========================================
-// HALAMAN UTAMA
+// HALAMAN UTAMA — LANGSUNG KE MARKETPLACE
 // ==========================================
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [MarketplaceController::class, 'index'])
+    ->name('home');
 
 // ==========================================
 // MARKETPLACE - PUBLIC
@@ -168,6 +168,22 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/account/store', [StoreController::class, 'show'])
         ->name('account.store.show');
+
+    Route::get('/account/store/edit', [StoreController::class, 'edit'])
+        ->name('account.store.edit');
+
+    Route::put('/account/store', [StoreController::class, 'update'])
+        ->name('account.store.update');
+
+    // ======================================
+    // WISHLIST / FAVORIT
+    // ======================================
+
+    Route::get('/account/wishlist', [FavoriteController::class, 'index'])
+        ->name('account.wishlist.index');
+
+    Route::post('/account/wishlist/{product}', [FavoriteController::class, 'toggle'])
+        ->name('account.wishlist.toggle');
 
     // ======================================
     // MANAJEMEN PRODUK MAHASISWA
