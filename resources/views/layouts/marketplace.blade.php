@@ -422,7 +422,7 @@
                             </svg>
                         </button>
 
-                        <a href="{{ route('home') }}" aria-label="Gradexia — Beranda"
+                        <a href="{{ route('marketplace.index') }}" aria-label="Gradexia — Beranda"
                             class="flex shrink-0 items-center rounded-full px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:px-2">
                             <img src="{{ asset('img/Logo.png') }}" alt="Gradexia"
                                 class="h-6 w-auto max-w-[80px] object-contain sm:h-7 sm:max-w-[122px] xl:max-w-[132px]">
@@ -442,8 +442,7 @@
                                     aria-controls="gx-cat-dropdown"
                                     class="{{ $gxNavLink }} cursor-pointer gap-1 {{ $gxIsCatActive ? $gxNavActive : $gxNavIdle }}">
                                     <span>Kategori</span>
-                                    <svg data-chevron
-                                        class="h-3.5 w-3.5 text-[#839599] transition-transform duration-200"
+                                    <svg data-chevron class="h-3.5 w-3.5 text-[#839599] transition-transform duration-200"
                                         aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="m6 9 6 6 6-6" />
@@ -468,9 +467,9 @@
 
                             <div
                                 class="relative flex h-9 w-full items-center rounded-full border border-[#E2EAEA] bg-[#F4F7F7] pl-3 pr-1.5 transition focus-within:border-[#087F83] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#087F83]/[0.12] xl:pl-3.5">
-                                <svg class="h-3.5 w-3.5 shrink-0 text-[#7C8F93]" aria-hidden="true"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="h-3.5 w-3.5 shrink-0 text-[#7C8F93]" aria-hidden="true" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <circle cx="11" cy="11" r="8" />
                                     <path d="m21 21-4.3-4.3" />
                                 </svg>
@@ -491,8 +490,9 @@
                             </div>
                         </form>
 
-                        {{-- Search Toggle Button (Mobile & Tablet < lg) --}} <button type="button" id="gx-mobile-search-toggle"
-                            aria-label="Buka pencarian" aria-expanded="false" aria-controls="gx-mobile-search-panel"
+                        {{-- Search Toggle Button (Mobile & Tablet < lg) --}} <button type="button"
+                            id="gx-mobile-search-toggle" aria-label="Buka pencarian" aria-expanded="false"
+                            aria-controls="gx-mobile-search-panel"
                             class="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full outline-none transition focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9 lg:hidden {{ $gxSearchValue !== '' ? 'bg-[#E8F8F6] text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F3F6F6] hover:text-[#087F83]' }}">
                             <svg class="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" aria-hidden="true"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -503,107 +503,106 @@
                             @if ($gxSearchValue !== '')
                                 <span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#087F83]"></span>
                             @endif
-                        </button>
+                            </button>
 
-                        @auth
-                            {{-- Chat --}}
-                            <a href="{{ route('account.chat.index') }}" title="Pesan"
-                                aria-label="Pesan{{ $unreadChatCount > 0 ? ', ' . $unreadChatCount . ' belum dibaca' : '' }}"
-                                @if ($isChatActive) aria-current="page" @endif
-                                class="relative inline-flex h-8 w-8 items-center justify-center rounded-full outline-none transition focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9 {{ $isChatActive ? 'bg-[#E8F8F6] text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F3F6F6] hover:text-[#087F83]' }}">
-                                <svg class="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" aria-hidden="true"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                                </svg>
-                                @if ($unreadChatCount > 0)
-                                    <span
-                                        class="absolute right-0 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#087F83] px-1 text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-white sm:right-0.5 sm:top-0.5">
-                                        {{ $unreadChatCount > 99 ? '99+' : $unreadChatCount }}
-                                    </span>
-                                @endif
-                            </a>
-
-                            {{-- Cart --}}
-                            <a href="{{ route('account.cart.index') }}" title="Keranjang"
-                                aria-label="Keranjang{{ $cartCount > 0 ? ', ' . $cartCount . ' item' : '' }}"
-                                @if ($isCartActive) aria-current="page" @endif
-                                class="relative inline-flex h-8 w-8 items-center justify-center rounded-full outline-none transition focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9 {{ $isCartActive ? 'bg-[#E8F8F6] text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F3F6F6] hover:text-[#087F83]' }}">
-                                <svg class="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" aria-hidden="true"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                                    stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="8" cy="21" r="1" />
-                                    <circle cx="19" cy="21" r="1" />
-                                    <path
-                                        d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                                </svg>
-                                @if ($cartCount > 0)
-                                    <span
-                                        class="absolute right-0 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#DC5555] px-1 text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-white sm:right-0.5 sm:top-0.5">
-                                        {{ $cartCount > 99 ? '99+' : $cartCount }}
-                                    </span>
-                                @endif
-                            </a>
-
-                            {{-- Notifications Trigger --}}
-                            <div class="relative" id="mp-notif-wrapper">
-                                <button type="button" id="mp-notif-toggle" aria-label="Notifikasi"
-                                    aria-expanded="false" aria-haspopup="true" aria-controls="mp-notif-dropdown"
-                                    class="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#2E4348] outline-none transition hover:bg-[#F3F6F6] hover:text-[#087F83] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9">
+                            @auth
+                                {{-- Chat --}}
+                                <a href="{{ route('account.chat.index') }}" title="Pesan"
+                                    aria-label="Pesan{{ $unreadChatCount > 0 ? ', ' . $unreadChatCount . ' belum dibaca' : '' }}"
+                                    @if ($isChatActive) aria-current="page" @endif
+                                    class="relative inline-flex h-8 w-8 items-center justify-center rounded-full outline-none transition focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9 {{ $isChatActive ? 'bg-[#E8F8F6] text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F3F6F6] hover:text-[#087F83]' }}">
                                     <svg class="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" aria-hidden="true"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                                         stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-                                        <path d="M10 21h4" />
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                                     </svg>
-                                    <span id="mp-notif-badge"
-                                        class="{{ $unreadNotificationsCount > 0 ? 'flex' : 'hidden' }} absolute right-0 top-0 h-4 min-w-[16px] items-center justify-center rounded-full bg-[#DC5555] px-1 text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-white sm:right-0.5 sm:top-0.5">
-                                        {{ $unreadNotificationsCount > 99 ? '99+' : $unreadNotificationsCount }}
-                                    </span>
-                                </button>
-                            </div>
+                                    @if ($unreadChatCount > 0)
+                                        <span
+                                            class="absolute right-0 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#087F83] px-1 text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-white sm:right-0.5 sm:top-0.5">
+                                            {{ $unreadChatCount > 99 ? '99+' : $unreadChatCount }}
+                                        </span>
+                                    @endif
+                                </a>
 
-                            <span class="mx-1 hidden h-5 w-px bg-[#E5ECEC] sm:block" aria-hidden="true"></span>
-
-                            {{-- User Trigger --}}
-                            <div class="relative" id="mp-profile-wrapper">
-                                <button type="button" id="mp-profile-toggle" aria-label="Menu akun"
-                                    aria-expanded="false" aria-haspopup="menu" aria-controls="mp-profile-dropdown"
-                                    class="flex cursor-pointer items-center gap-2 rounded-full border border-[#E2EAEA] bg-white p-0.5 outline-none transition hover:border-[#BFD4D4] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:pr-2.5">
-                                    <div
-                                        class="h-7 w-7 shrink-0 overflow-hidden rounded-full bg-[#043F42] text-white sm:h-8 sm:w-8">
-                                        @if ($avatarUrl)
-                                            <img src="{{ $avatarUrl }}" alt="{{ $userName }}"
-                                                class="h-full w-full object-cover">
-                                        @else
-                                            <div class="flex h-full w-full items-center justify-center text-xs font-bold">
-                                                {{ $userInitial }}
-                                            </div>
-                                        @endif
-                                    </div>
-                                    <span
-                                        class="hidden max-w-[92px] truncate text-xs font-semibold text-[#182B30] xl:block">
-                                        {{ $userName }}
-                                    </span>
-                                    <svg data-chevron
-                                        class="hidden h-3.5 w-3.5 text-[#7D9195] transition-transform duration-200 sm:block"
-                                        aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="m6 9 6 6 6-6" />
+                                {{-- Cart --}}
+                                <a href="{{ route('account.cart.index') }}" title="Keranjang"
+                                    aria-label="Keranjang{{ $cartCount > 0 ? ', ' . $cartCount . ' item' : '' }}" @if ($isCartActive) aria-current="page" @endif
+                                    class="relative inline-flex h-8 w-8 items-center justify-center rounded-full outline-none transition focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9 {{ $isCartActive ? 'bg-[#E8F8F6] text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F3F6F6] hover:text-[#087F83]' }}">
+                                    <svg class="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" aria-hidden="true"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="8" cy="21" r="1" />
+                                        <circle cx="19" cy="21" r="1" />
+                                        <path
+                                            d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                                     </svg>
-                                </button>
-                            </div>
-                        @else
-                            {{-- Guest Auth --}}
-                            <a href="{{ route('login') }}"
-                                class="inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-[12.5px] font-semibold text-[#2E4348] outline-none transition hover:bg-[#F3F6F6] hover:text-[#043F42] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:px-3.5 sm:text-[13px]">
-                                Masuk
-                            </a>
-                            <a href="{{ route('register') }}"
-                                class="inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#043F42] px-3 text-[12.5px] font-semibold text-white outline-none transition hover:bg-[#087F83] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:px-4 sm:text-[13px]">
-                                Daftar
-                            </a>
-                        @endauth
+                                    @if ($cartCount > 0)
+                                        <span
+                                            class="absolute right-0 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#DC5555] px-1 text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-white sm:right-0.5 sm:top-0.5">
+                                            {{ $cartCount > 99 ? '99+' : $cartCount }}
+                                        </span>
+                                    @endif
+                                </a>
+
+                                {{-- Notifications Trigger --}}
+                                <div class="relative" id="mp-notif-wrapper">
+                                    <button type="button" id="mp-notif-toggle" aria-label="Notifikasi" aria-expanded="false"
+                                        aria-haspopup="true" aria-controls="mp-notif-dropdown"
+                                        class="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#2E4348] outline-none transition hover:bg-[#F3F6F6] hover:text-[#087F83] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:w-9">
+                                        <svg class="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" aria-hidden="true"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                                            <path d="M10 21h4" />
+                                        </svg>
+                                        <span id="mp-notif-badge"
+                                            class="{{ $unreadNotificationsCount > 0 ? 'flex' : 'hidden' }} absolute right-0 top-0 h-4 min-w-[16px] items-center justify-center rounded-full bg-[#DC5555] px-1 text-[9px] font-bold leading-none tabular-nums text-white ring-2 ring-white sm:right-0.5 sm:top-0.5">
+                                            {{ $unreadNotificationsCount > 99 ? '99+' : $unreadNotificationsCount }}
+                                        </span>
+                                    </button>
+                                </div>
+
+                                <span class="mx-1 hidden h-5 w-px bg-[#E5ECEC] sm:block" aria-hidden="true"></span>
+
+                                {{-- User Trigger --}}
+                                <div class="relative" id="mp-profile-wrapper">
+                                    <button type="button" id="mp-profile-toggle" aria-label="Menu akun"
+                                        aria-expanded="false" aria-haspopup="menu" aria-controls="mp-profile-dropdown"
+                                        class="flex cursor-pointer items-center gap-2 rounded-full border border-[#E2EAEA] bg-white p-0.5 outline-none transition hover:border-[#BFD4D4] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:pr-2.5">
+                                        <div
+                                            class="h-7 w-7 shrink-0 overflow-hidden rounded-full bg-[#043F42] text-white sm:h-8 sm:w-8">
+                                            @if ($avatarUrl)
+                                                <img src="{{ $avatarUrl }}" alt="{{ $userName }}"
+                                                    class="h-full w-full object-cover">
+                                            @else
+                                                <div class="flex h-full w-full items-center justify-center text-xs font-bold">
+                                                    {{ $userInitial }}
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <span
+                                            class="hidden max-w-[92px] truncate text-xs font-semibold text-[#182B30] xl:block">
+                                            {{ $userName }}
+                                        </span>
+                                        <svg data-chevron
+                                            class="hidden h-3.5 w-3.5 text-[#7D9195] transition-transform duration-200 sm:block"
+                                            aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            @else
+                                {{-- Guest Auth --}}
+                                <a href="{{ route('login') }}"
+                                    class="inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-[12.5px] font-semibold text-[#2E4348] outline-none transition hover:bg-[#F3F6F6] hover:text-[#043F42] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:px-3.5 sm:text-[13px]">
+                                    Masuk
+                                </a>
+                                <a href="{{ route('register') }}"
+                                    class="inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#043F42] px-3 text-[12.5px] font-semibold text-white outline-none transition hover:bg-[#087F83] focus-visible:ring-2 focus-visible:ring-[#087F83]/30 sm:h-9 sm:px-4 sm:text-[13px]">
+                                    Daftar
+                                </a>
+                            @endauth
                     </div>
                 </div>
 
@@ -611,8 +610,7 @@
                 <button type="button" id="gx-navbar-orb" aria-label="Buka navigasi Gradexia" aria-hidden="true"
                     tabindex="-1"
                     class="cursor-pointer rounded-full bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#087F83]/45">
-                    <img src="{{ asset('img/Logo_aja.png') }}" alt=""
-                        class="h-7 w-7 object-contain sm:h-8 sm:w-8">
+                    <img src="{{ asset('img/Logo_aja.png') }}" alt="" class="h-7 w-7 object-contain sm:h-8 sm:w-8">
                 </button>
             </div>
 
@@ -641,13 +639,12 @@
                     <div class="p-1.5">
                         @foreach ($navCategories as $navCat)
                             @php $isThisCat = $gxCurrentCategory === (string) $navCat->id; @endphp
-                            <a href="{{ route('marketplace.index', ['category' => $navCat->id]) }}" role="menuitem"
-                                @if ($isThisCat) aria-current="page" @endif
+                            <a href="{{ route('marketplace.index', ['category' => $navCat->id]) }}" role="menuitem" @if ($isThisCat) aria-current="page" @endif
                                 class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13px] transition {{ $isThisCat ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'font-medium text-[#344A4F] hover:bg-[#F4F7F7] hover:text-[#043F42]' }}">
                                 <span class="truncate">{{ $navCat->name }}</span>
-                                <svg class="h-3.5 w-3.5 shrink-0 text-[#9FB0B3]" aria-hidden="true"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="h-3.5 w-3.5 shrink-0 text-[#9FB0B3]" aria-hidden="true" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path d="m9 18 6-6-6-6" />
                                 </svg>
                             </a>
@@ -681,8 +678,7 @@
                                 Lihat semua
                             </a>
                         </div>
-                        <div id="mp-notif-list"
-                            class="gx-scroll min-h-0 flex-1 divide-y divide-[#F0F4F4] overflow-y-auto">
+                        <div id="mp-notif-list" class="gx-scroll min-h-0 flex-1 divide-y divide-[#F0F4F4] overflow-y-auto">
                             <div class="space-y-3 p-4">
                                 <div class="flex animate-pulse gap-3">
                                     <div class="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#DCE6E6]"></div>
@@ -710,8 +706,7 @@
                         <div class="flex items-center gap-3">
                             <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#043F42] text-white">
                                 @if ($avatarUrl)
-                                    <img src="{{ $avatarUrl }}" alt="{{ $userName }}"
-                                        class="h-full w-full object-cover">
+                                    <img src="{{ $avatarUrl }}" alt="{{ $userName }}" class="h-full w-full object-cover">
                                 @else
                                     <div class="flex h-full w-full items-center justify-center text-sm font-bold">
                                         {{ $userInitial }}
@@ -734,8 +729,7 @@
                             <a href="{{ route('admin.dashboard') }}" role="menuitem"
                                 class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-semibold text-[#087F83] transition hover:bg-[#E8F8F6]">
                                 <svg class="h-4 w-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-                                    stroke-linejoin="round">
+                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                     <rect width="7" height="7" x="3" y="3" rx="1" />
                                     <rect width="7" height="7" x="14" y="3" rx="1" />
                                     <rect width="7" height="7" x="14" y="14" rx="1" />
@@ -748,8 +742,8 @@
                         <a href="{{ route('account.dashboard') }}" role="menuitem"
                             class="flex items-center gap-2.5 rounded-xl px-3 py-2 transition {{ $isDashboardActive ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'font-medium text-[#344A4F] hover:bg-[#F4F7F7] hover:text-[#182B30]' }}">
                             <svg class="h-4 w-4 shrink-0 {{ $isDashboardActive ? 'text-[#087F83]' : 'text-[#839599]' }}"
-                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="18" height="18" x="3" y="3" rx="2" />
                                 <path d="M9 3v18" />
                             </svg>
@@ -759,8 +753,8 @@
                         <a href="{{ route('account.orders.index') }}" role="menuitem"
                             class="flex items-center gap-2.5 rounded-xl px-3 py-2 transition {{ $isOrdersActive ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'font-medium text-[#344A4F] hover:bg-[#F4F7F7] hover:text-[#182B30]' }}">
                             <svg class="h-4 w-4 shrink-0 {{ $isOrdersActive ? 'text-[#087F83]' : 'text-[#839599]' }}"
-                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                                 <path d="M3 6h18" />
                             </svg>
@@ -770,8 +764,8 @@
                         <a href="{{ route('account.wishlist.index') }}" role="menuitem"
                             class="flex items-center gap-2.5 rounded-xl px-3 py-2 transition {{ $isWishlistActive ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'font-medium text-[#344A4F] hover:bg-[#F4F7F7] hover:text-[#182B30]' }}">
                             <svg class="h-4 w-4 shrink-0 {{ $isWishlistActive ? 'text-[#087F83]' : 'text-[#839599]' }}"
-                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path
                                     d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                             </svg>
@@ -782,8 +776,8 @@
                             <a href="{{ route('account.store.show') }}" role="menuitem"
                                 class="flex items-center gap-2.5 rounded-xl px-3 py-2 transition {{ $isStoreActive ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'font-medium text-[#344A4F] hover:bg-[#F4F7F7] hover:text-[#182B30]' }}">
                                 <svg class="h-4 w-4 shrink-0 {{ $isStoreActive ? 'text-[#087F83]' : 'text-[#839599]' }}"
-                                    aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                                     <polyline points="9 22 9 12 15 12 15 22" />
                                 </svg>
@@ -793,8 +787,7 @@
                             <a href="{{ route('account.store.create') }}" role="menuitem"
                                 class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-semibold text-[#087F83] transition hover:bg-[#E8F8F6]">
                                 <svg class="h-4 w-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round">
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="12" cy="12" r="10" />
                                     <path d="M8 12h8" />
                                     <path d="M12 8v8" />
@@ -806,8 +799,8 @@
                         <a href="{{ route('account.profile.edit') }}" role="menuitem"
                             class="flex items-center gap-2.5 rounded-xl px-3 py-2 transition {{ $isProfileActive ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'font-medium text-[#344A4F] hover:bg-[#F4F7F7] hover:text-[#182B30]' }}">
                             <svg class="h-4 w-4 shrink-0 {{ $isProfileActive ? 'text-[#087F83]' : 'text-[#839599]' }}"
-                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="8" r="4" />
                                 <path d="M20 21a8 8 0 0 0-16 0" />
                             </svg>
@@ -821,8 +814,7 @@
                             <button type="submit" role="menuitem"
                                 class="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-semibold text-[#C94545] transition hover:bg-[#FDF1F1]">
                                 <svg class="h-4 w-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round">
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                                     <polyline points="16 17 21 12 16 7" />
                                     <line x1="21" x2="9" y1="12" y2="12" />
@@ -844,9 +836,8 @@
                     @if ($gxCurrentCategory !== '')
                         <input type="hidden" name="category" value="{{ $gxCurrentCategory }}">
                     @endif
-                    <svg class="h-4 w-4 shrink-0 text-[#7C8F93]" aria-hidden="true" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
+                    <svg class="h-4 w-4 shrink-0 text-[#7C8F93]" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.3-4.3" />
                     </svg>
@@ -858,8 +849,7 @@
                         <a href="{{ $gxClearSearchUrl }}" aria-label="Hapus kata kunci"
                             class="mr-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#839599] transition hover:bg-[#E2EAEA] hover:text-[#182B30]">
                             <svg class="h-3.5 w-3.5" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                                stroke-linejoin="round">
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M18 6 6 18" />
                                 <path d="m6 6 12 12" />
                             </svg>
@@ -870,53 +860,52 @@
                         Cari
                     </button>
                 </form>
-            </div>
-
-            {{-- Mobile / Tablet Floating Navigation Drawer (< lg) --}} <div id="gx-mobile-menu"
-                class="gx-pop absolute inset-x-0 top-full z-50 mt-2.5 origin-top rounded-2xl border border-[#DCE5E5] bg-white p-3 shadow-xl shadow-[#043F42]/[0.14] lg:hidden">
-                <nav aria-label="Navigasi mobile" class="space-y-1 text-sm">
-                    <a href="{{ route('home') }}" @if ($gxIsHome) aria-current="page" @endif
-                        class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxIsHome ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
-                        Beranda
-                    </a>
-                    <a href="{{ route('marketplace.index') }}"
-                        @if ($gxIsAllProducts) aria-current="page" @endif
-                        class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxIsAllProducts ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
-                        Semua Produk
-                    </a>
-                    <a href="{{ route('marketplace.index', ['type' => 'goods']) }}"
-                        @if ($gxCurrentType === 'goods') aria-current="page" @endif
-                        class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxCurrentType === 'goods' ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
-                        Barang Kampus
-                    </a>
-                    <a href="{{ route('marketplace.index', ['type' => 'service']) }}"
-                        @if ($gxCurrentType === 'service') aria-current="page" @endif
-                        class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxCurrentType === 'service' ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
-                        Jasa &amp; Layanan
-                    </a>
-                    <a href="{{ route('marketplace.index', ['type' => 'bundle']) }}"
-                        @if ($gxCurrentType === 'bundle') aria-current="page" @endif
-                        class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxCurrentType === 'bundle' ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
-                        Paket Bundle
-                    </a>
-                </nav>
-
-                @if ($navCategories->isNotEmpty())
-                    <div class="mt-3 border-t border-[#EEF2F2] pt-3">
-                        <p class="px-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#839599]">Kategori
-                        </p>
-                        <div class="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                            @foreach ($navCategories as $navCat)
-                                <a href="{{ route('marketplace.index', ['category' => $navCat->id]) }}"
-                                    class="truncate rounded-xl px-3 py-2 text-xs font-medium transition {{ $gxCurrentCategory === (string) $navCat->id ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'bg-[#F4F7F7] text-[#344A4F] hover:bg-[#EBF1F1]' }}">
-                                    {{ $navCat->name }}
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-            </div>
         </div>
+
+        {{-- Mobile / Tablet Floating Navigation Drawer (< lg) --}} <div id="gx-mobile-menu"
+            class="gx-pop absolute inset-x-0 top-full z-50 mt-2.5 origin-top rounded-2xl border border-[#DCE5E5] bg-white p-3 shadow-xl shadow-[#043F42]/[0.14] lg:hidden">
+            <nav aria-label="Navigasi mobile" class="space-y-1 text-sm">
+                <a href="{{ route('home') }}" @if ($gxIsHome) aria-current="page" @endif
+                    class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxIsHome ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
+                    Beranda
+                </a>
+                <a href="{{ route('marketplace.index') }}" @if ($gxIsAllProducts) aria-current="page" @endif
+                    class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxIsAllProducts ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
+                    Semua Produk
+                </a>
+                <a href="{{ route('marketplace.index', ['type' => 'goods']) }}" @if ($gxCurrentType === 'goods')
+                aria-current="page" @endif
+                    class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxCurrentType === 'goods' ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
+                    Barang Kampus
+                </a>
+                <a href="{{ route('marketplace.index', ['type' => 'service']) }}" @if ($gxCurrentType === 'service')
+                aria-current="page" @endif
+                    class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxCurrentType === 'service' ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
+                    Jasa &amp; Layanan
+                </a>
+                <a href="{{ route('marketplace.index', ['type' => 'bundle']) }}" @if ($gxCurrentType === 'bundle')
+                aria-current="page" @endif
+                    class="block rounded-xl px-3.5 py-2 font-medium transition {{ $gxCurrentType === 'bundle' ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'text-[#2E4348] hover:bg-[#F4F7F7]' }}">
+                    Paket Bundle
+                </a>
+            </nav>
+
+            @if ($navCategories->isNotEmpty())
+                <div class="mt-3 border-t border-[#EEF2F2] pt-3">
+                    <p class="px-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#839599]">Kategori
+                    </p>
+                    <div class="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                        @foreach ($navCategories as $navCat)
+                            <a href="{{ route('marketplace.index', ['category' => $navCat->id]) }}"
+                                class="truncate rounded-xl px-3 py-2 text-xs font-medium transition {{ $gxCurrentCategory === (string) $navCat->id ? 'bg-[#E8F8F6] font-semibold text-[#087F83]' : 'bg-[#F4F7F7] text-[#344A4F] hover:bg-[#EBF1F1]' }}">
+                                {{ $navCat->name }}
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+    </div>
+    </div>
     </div>
 
     {{-- ================================================================ --}}
@@ -928,9 +917,8 @@
                 <div data-flash role="status"
                     class="flex items-start justify-between gap-3 rounded-xl border border-[#C3E6E2] bg-[#EDF8F6] px-4 py-3 text-sm font-medium text-[#06686C] transition duration-200">
                     <div class="flex min-w-0 items-start gap-2.5">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#087F83]" aria-hidden="true" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                            stroke-linejoin="round">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#087F83]" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10" />
                             <path d="m9 12 2 2 4-4" />
                         </svg>
@@ -945,9 +933,8 @@
                 <div data-flash role="alert"
                     class="flex items-start justify-between gap-3 rounded-xl border border-[#F3C6C6] bg-[#FDF1F1] px-4 py-3 text-sm font-medium text-[#B83B3B] transition duration-200">
                     <div class="flex min-w-0 items-start gap-2.5">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#DC5555]" aria-hidden="true" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                            stroke-linejoin="round">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#DC5555]" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 8v4" />
                             <path d="M12 16h.01" />
@@ -963,9 +950,8 @@
                 <div data-flash role="alert"
                     class="flex items-start justify-between gap-3 rounded-xl border border-[#F0D9AC] bg-[#FEF8EC] px-4 py-3 text-sm font-medium text-[#9A6A16] transition duration-200">
                     <div class="flex min-w-0 items-start gap-2.5">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#C8881E]" aria-hidden="true" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                            stroke-linejoin="round">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#C8881E]" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
                             <path d="M12 9v4" />
                             <path d="M12 17h.01" />
@@ -993,10 +979,9 @@
         <div
             class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#E4EDED] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
             <div data-gx-reveal="left" class="flex items-center gap-3.5 py-5 sm:justify-center sm:px-5 sm:py-7">
-                <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#087F83]">
-                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#087F83]">
+                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                         <circle cx="12" cy="10" r="3" />
                     </svg>
@@ -1008,10 +993,9 @@
             </div>
 
             <div data-gx-reveal="up" class="flex items-center gap-3.5 py-5 sm:justify-center sm:px-5 sm:py-7">
-                <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#087F83]">
-                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#087F83]">
+                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
                         <path d="m9 12 2 2 4-4" />
                     </svg>
@@ -1023,10 +1007,9 @@
             </div>
 
             <div data-gx-reveal="right" class="flex items-center gap-3.5 py-5 sm:justify-center sm:px-5 sm:py-7">
-                <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#087F83]">
-                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8F6] text-[#087F83]">
+                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                     </svg>
                 </div>
@@ -1052,8 +1035,8 @@
                 <div class="relative flex items-start gap-4 sm:items-center">
                     <div
                         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#087F83] shadow-sm ring-1 ring-[#E2ECEC]">
-                        <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m22 2-7 20-4-9-9-4Z" />
                             <path d="M22 2 11 13" />
                         </svg>
@@ -1161,11 +1144,9 @@
                         @auth
                             <li><a href="{{ route('account.dashboard') }}" class="transition hover:text-white">Dashboard
                                     Akun</a></li>
-                            <li><a href="{{ route('account.verification') }}"
-                                    class="transition hover:text-white">Verifikasi
+                            <li><a href="{{ route('account.verification') }}" class="transition hover:text-white">Verifikasi
                                     Mahasiswa</a></li>
-                            <li><a href="{{ route('account.orders.index') }}"
-                                    class="transition hover:text-white">Riwayat
+                            <li><a href="{{ route('account.orders.index') }}" class="transition hover:text-white">Riwayat
                                     Transaksi</a></li>
                         @else
                             <li><a href="{{ route('login') }}" class="transition hover:text-white">Masuk ke Akun</a>
@@ -1206,7 +1187,7 @@
     {{-- GLOBAL UI SCRIPT (langsung jalan tanpa menunggu load gambar) --}}
     {{-- ================================================================ --}}
     <script>
-        (function() {
+        (function () {
             const shell = document.getElementById('gx-navbar-shell');
             const navbar = document.getElementById('gx-navbar');
             const popovers = document.getElementById('gx-nav-popovers');
@@ -1281,7 +1262,7 @@
 
             function scheduleLeave() {
                 clearTimeout(leaveTimer);
-                leaveTimer = setTimeout(function() {
+                leaveTimer = setTimeout(function () {
                     isHovered = false;
                     syncPillState();
                 }, 120);
@@ -1297,13 +1278,13 @@
             syncPillState();
 
             if (typeof ResizeObserver !== 'undefined' && shell) {
-                new ResizeObserver(function() {
+                new ResizeObserver(function () {
                     updateCapsuleWidth();
                     if (catDropdown?.classList.contains('is-open')) alignCatDropdown();
                 }).observe(shell);
             }
 
-            window.addEventListener('scroll', function() {
+            window.addEventListener('scroll', function () {
                 const y = window.scrollY;
                 if (y > COLLAPSE_Y) {
                     isScrolled = true;
@@ -1333,13 +1314,13 @@
                 navbar?.addEventListener('mouseenter', cancelLeave);
                 navbar?.addEventListener('mouseleave', scheduleLeave);
 
-                popovers?.querySelectorAll('.gx-pop').forEach(function(pop) {
+                popovers?.querySelectorAll('.gx-pop').forEach(function (pop) {
                     pop.addEventListener('mouseenter', cancelLeave);
                     pop.addEventListener('mouseleave', scheduleLeave);
                 });
             }
 
-            orbBtn?.addEventListener('click', function(e) {
+            orbBtn?.addEventListener('click', function (e) {
                 e.stopPropagation();
                 isManualExpanded = true;
                 expandedScrollY = window.scrollY;
@@ -1353,7 +1334,7 @@
             }
 
             function handleFocusOut() {
-                setTimeout(function() {
+                setTimeout(function () {
                     const active = document.activeElement;
                     const inNav = navbar?.contains(active) && active !== orbBtn;
                     const inPop = popovers?.contains(active);
@@ -1370,8 +1351,8 @@
             document.addEventListener('gx:sync-pill', syncPillState);
 
             // Dismiss flash alerts
-            document.querySelectorAll('[data-dismiss-flash]').forEach(function(btn) {
-                btn.addEventListener('click', function() {
+            document.querySelectorAll('[data-dismiss-flash]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
                     const alertEl = btn.closest('[data-flash]');
                     if (!alertEl) return;
                     alertEl.classList.add('opacity-0', '-translate-y-1', 'pointer-events-none');
@@ -1380,8 +1361,8 @@
             });
 
             // Bersihkan query URL kosong saat submit search
-            document.querySelectorAll('form[data-gx-clean-search]').forEach(function(form) {
-                form.addEventListener('submit', function(e) {
+            document.querySelectorAll('form[data-gx-clean-search]').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
                     e.preventDefault();
                     const url = new URL(form.getAttribute('action') || window.location.pathname,
                         window.location.origin);
@@ -1408,7 +1389,7 @@
                 syncPillState();
             }
 
-            mobileToggle?.addEventListener('click', function(e) {
+            mobileToggle?.addEventListener('click', function (e) {
                 e.stopPropagation();
                 const willOpen = !mobileMenu.classList.contains('is-open');
                 if (willOpen) {
@@ -1429,7 +1410,7 @@
                 mobileSearchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
                 mobileSearchToggle.setAttribute('aria-label', open ? 'Tutup pencarian' : 'Buka pencarian');
                 if (open) {
-                    setTimeout(function() {
+                    setTimeout(function () {
                         mobileSearchPanel.querySelector('[data-gx-search-input]')?.focus();
                     }, 80);
                 } else if (wasOpen && restoreFocus) {
@@ -1438,7 +1419,7 @@
                 syncPillState();
             }
 
-            mobileSearchToggle?.addEventListener('click', function(e) {
+            mobileSearchToggle?.addEventListener('click', function (e) {
                 e.stopPropagation();
                 const willOpen = !mobileSearchPanel.classList.contains('is-open');
                 if (willOpen) {
@@ -1451,7 +1432,7 @@
                 setMobileSearchOpen(willOpen);
             });
 
-            window.addEventListener('resize', function() {
+            window.addEventListener('resize', function () {
                 updateCapsuleWidth();
                 if (window.innerWidth >= 1024) {
                     setMobileOpen(false);
@@ -1473,7 +1454,7 @@
                 syncPillState();
             }
 
-            catToggle?.addEventListener('click', function(e) {
+            catToggle?.addEventListener('click', function (e) {
                 e.stopPropagation();
                 const willOpen = !catDropdown.classList.contains('is-open');
                 if (willOpen) {
@@ -1484,13 +1465,13 @@
                 setCatOpen(willOpen);
             });
 
-            document.addEventListener('gx:close-menus', function(e) {
+            document.addEventListener('gx:close-menus', function (e) {
                 if (e.detail !== 'cat') setCatOpen(false);
                 if (e.detail !== 'mobile') setMobileOpen(false);
                 if (e.detail !== 'mobile-search') setMobileSearchOpen(false);
             });
 
-            document.addEventListener('click', function(e) {
+            document.addEventListener('click', function (e) {
                 if (catWrapper && !catWrapper.contains(e.target) && !catDropdown?.contains(e.target)) {
                     setCatOpen(false);
                 }
@@ -1502,7 +1483,7 @@
                 }
             });
 
-            document.addEventListener('keydown', function(e) {
+            document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') {
                     if (catDropdown?.classList.contains('is-open')) {
                         setCatOpen(false, catWrapper?.contains(document.activeElement) || catDropdown
@@ -1536,7 +1517,7 @@
                             }));
                             setMobileSearchOpen(true);
                         } else {
-                            setTimeout(function() {
+                            setTimeout(function () {
                                 navContent?.querySelector('[data-gx-search-input]')?.focus();
                             }, 120);
                         }
@@ -1601,7 +1582,7 @@
                 if (dirClassMap[d]) el.classList.add(dirClassMap[d]);
                 if (staggerMs > 0) el.dataset.gxStagger = String(staggerMs);
 
-                el.addEventListener('transitionend', function(e) {
+                el.addEventListener('transitionend', function (e) {
                     if (e.target !== el || e.propertyName !== 'transform') return;
                     if (el.classList.contains('gx-in')) settleEl(el);
                 });
@@ -1629,7 +1610,7 @@
                 if (delay > 0) el.style.transitionDelay = delay + 'ms';
                 el.classList.add('gx-in');
                 clearTimeout(el._gxTimer);
-                el._gxTimer = setTimeout(function() {
+                el._gxTimer = setTimeout(function () {
                     if (el.classList.contains('gx-in')) settleEl(el);
                 }, delay + 1020);
             }
@@ -1640,7 +1621,7 @@
                 if (!children.length) return;
 
                 let seq = 0;
-                children.forEach(function(el) {
+                children.forEach(function (el) {
                     if (el.dataset.gxManaged === '1') return;
 
                     if (el.hasAttribute('data-gx-reveal')) {
@@ -1694,11 +1675,11 @@
                 });
             }
 
-            const io = new IntersectionObserver(function(entries) {
+            const io = new IntersectionObserver(function (entries) {
                 const entering = [];
                 const vh = window.innerHeight || 800;
 
-                entries.forEach(function(entry) {
+                entries.forEach(function (entry) {
                     const el = entry.target;
                     if (entry.isIntersecting) {
                         entering.push(entry);
@@ -1709,12 +1690,12 @@
                 });
 
                 entering
-                    .sort(function(a, b) {
+                    .sort(function (a, b) {
                         const dy = a.boundingClientRect.top - b.boundingClientRect.top;
                         return Math.abs(dy) > 24 ? dy : (a.boundingClientRect.left - b.boundingClientRect
                             .left);
                     })
-                    .forEach(function(entry, idx) {
+                    .forEach(function (entry, idx) {
                         const el = entry.target;
                         revealEl(el, Math.min(idx * 65, 390));
                     });
@@ -1734,7 +1715,7 @@
 
                 // Pastikan semua elemen bertanda data-gx-reveal (Trust bar, CTA, Footer, atau custom child view) ikut terdaftar
                 const scope = root === document ? document : root;
-                scope.querySelectorAll('[data-gx-reveal]').forEach(function(el) {
+                scope.querySelectorAll('[data-gx-reveal]').forEach(function (el) {
                     if (el.dataset.gxManaged !== '1' && canAnimateEl(el)) {
                         markEl(el, el.getAttribute('data-gx-reveal') || 'up', 0);
                     }
@@ -1744,7 +1725,7 @@
                 const vh = window.innerHeight || 800;
                 const onScreen = [];
 
-                targets.forEach(function(el) {
+                targets.forEach(function (el) {
                     if (el.dataset.gxObserved === '1') return;
                     el.dataset.gxObserved = '1';
                     const rect = el.getBoundingClientRect();
@@ -1763,16 +1744,16 @@
 
                 if (onScreen.length) {
                     // Double rAF agar frame awal (opacity 0 + offset) benar-benar di-paint sebelum slide-in
-                    requestAnimationFrame(function() {
-                        requestAnimationFrame(function() {
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
                             onScreen
-                                .sort(function(a, b) {
+                                .sort(function (a, b) {
                                     const ra = a.getBoundingClientRect();
                                     const rb = b.getBoundingClientRect();
                                     const dy = ra.top - rb.top;
                                     return Math.abs(dy) > 24 ? dy : (ra.left - rb.left);
                                 })
-                                .forEach(function(el, idx) {
+                                .forEach(function (el, idx) {
                                     revealEl(el, Math.min(idx * 65, 390));
                                 });
                         });
@@ -1784,13 +1765,13 @@
 
             // Safety net jika user scroll cepat langsung ke dasar halaman
             let bottomRaf = null;
-            window.addEventListener('scroll', function() {
+            window.addEventListener('scroll', function () {
                 if (bottomRaf) return;
-                bottomRaf = requestAnimationFrame(function() {
+                bottomRaf = requestAnimationFrame(function () {
                     const vh = window.innerHeight || 800;
                     const nearBottom = (window.scrollY + vh) >= (document.documentElement.scrollHeight -
                         90);
-                    document.querySelectorAll('.gx-r:not(.gx-in):not(.gx-settled)').forEach(function(el,
+                    document.querySelectorAll('.gx-r:not(.gx-in):not(.gx-settled)').forEach(function (el,
                         idx) {
                         const rect = el.getBoundingClientRect();
                         if (nearBottom || rect.bottom < vh) {
@@ -1807,13 +1788,13 @@
             const mainEl = document.getElementById('main-content');
             if (mainEl && typeof MutationObserver !== 'undefined') {
                 let mutTimer = null;
-                new MutationObserver(function(mutations) {
+                new MutationObserver(function (mutations) {
                     const hasAddedEl = mutations.some((m) =>
                         Array.from(m.addedNodes).some((n) => n.nodeType === 1)
                     );
                     if (!hasAddedEl) return;
                     clearTimeout(mutTimer);
-                    mutTimer = setTimeout(function() {
+                    mutTimer = setTimeout(function () {
                         scanAndObserve(mainEl);
                     }, 80);
                 }).observe(mainEl, {
@@ -1822,7 +1803,7 @@
                 });
             }
 
-            window.gxRefreshReveal = function(container) {
+            window.gxRefreshReveal = function (container) {
                 scanAndObserve(container || document);
             };
         })();
@@ -1830,7 +1811,7 @@
 
     @auth
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 const profileWrapper = document.getElementById('mp-profile-wrapper');
                 const profileToggle = document.getElementById('mp-profile-toggle');
                 const profileDropdown = document.getElementById('mp-profile-dropdown');
@@ -1865,13 +1846,13 @@
                     const chevron = trigger.querySelector('[data-chevron]');
                     if (chevron) chevron.classList.toggle('rotate-180', open);
                     if (wasOpen && !open && restoreFocus && (wrapper?.contains(document.activeElement) || dropdown
-                            .contains(document.activeElement))) {
+                        .contains(document.activeElement))) {
                         trigger.focus();
                     }
                     document.dispatchEvent(new CustomEvent('gx:sync-pill'));
                 }
 
-                profileToggle?.addEventListener('click', function(e) {
+                profileToggle?.addEventListener('click', function (e) {
                     e.stopPropagation();
                     const willOpen = !profileDropdown.classList.contains('is-open');
                     document.dispatchEvent(new CustomEvent('gx:close-menus', {
@@ -1881,7 +1862,7 @@
                     setMenu(profileDropdown, profileToggle, profileWrapper, willOpen);
                 });
 
-                notifToggle?.addEventListener('click', function(e) {
+                notifToggle?.addEventListener('click', function (e) {
                     e.stopPropagation();
                     const willOpen = !notifDropdown.classList.contains('is-open');
                     document.dispatchEvent(new CustomEvent('gx:close-menus', {
@@ -1892,23 +1873,23 @@
                     if (willOpen) fetchNotifications();
                 });
 
-                document.addEventListener('gx:close-menus', function(e) {
+                document.addEventListener('gx:close-menus', function (e) {
                     if (e.detail !== 'profile') setMenu(profileDropdown, profileToggle, profileWrapper, false);
                     if (e.detail !== 'notif') setMenu(notifDropdown, notifToggle, notifWrapper, false);
                 });
 
-                document.addEventListener('click', function(e) {
+                document.addEventListener('click', function (e) {
                     if (profileWrapper && !profileWrapper.contains(e.target) && !profileDropdown?.contains(e
-                            .target)) {
+                        .target)) {
                         setMenu(profileDropdown, profileToggle, profileWrapper, false);
                     }
                     if (notifWrapper && !notifWrapper.contains(e.target) && !notifDropdown?.contains(e
-                            .target)) {
+                        .target)) {
                         setMenu(notifDropdown, notifToggle, notifWrapper, false);
                     }
                 });
 
-                document.addEventListener('keydown', function(e) {
+                document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape') {
                         setMenu(profileDropdown, profileToggle, profileWrapper, false, true);
                         setMenu(notifDropdown, notifToggle, notifWrapper, false, true);
@@ -1991,7 +1972,7 @@
                             return;
                         }
 
-                        items.forEach(function(n) {
+                        items.forEach(function (n) {
                             const row = el(
                                 'div',
                                 'flex gap-3 px-4 py-3.5 transition ' + (n.is_unread ?
@@ -2045,10 +2026,10 @@
                 }
 
                 fetchNotifications();
-                document.addEventListener('visibilitychange', function() {
+                document.addEventListener('visibilitychange', function () {
                     if (!document.hidden) fetchNotifications();
                 });
-                setInterval(function() {
+                setInterval(function () {
                     if (!document.hidden) fetchNotifications();
                 }, 15000);
             });

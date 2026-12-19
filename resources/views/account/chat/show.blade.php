@@ -26,13 +26,16 @@
         .gradexia-chat-scroll::-webkit-scrollbar {
             width: 6px;
         }
+
         .gradexia-chat-scroll::-webkit-scrollbar-thumb {
             background-color: #D7E2E2;
             border-radius: 9999px;
         }
+
         .gradexia-chat-scroll::-webkit-scrollbar-thumb:hover {
             background-color: #BAC9CA;
         }
+
         .gradexia-chat-scroll::-webkit-scrollbar-track {
             background-color: transparent;
         }
@@ -86,8 +89,8 @@
                     <a href="{{ route('marketplace.show', $conversation->product->slug) }}"
                         class="hidden shrink-0 items-center gap-1.5 rounded-full border border-[#C6EAE4] bg-[#E8F8F6]/70 px-4 py-2 text-xs font-bold text-[#087F83] transition hover:border-[#08BDB5] hover:bg-[#E8F8F6] sm:inline-flex">
                         <span>Lihat Produk</span>
-                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14" />
                             <path d="m12 5 7 7-7 7" />
                         </svg>
@@ -97,11 +100,9 @@
             </div>
 
             {{-- Strip Konteks Produk --}}
-            <div
-                class="flex items-center justify-between gap-3 border-b border-[#E7ECEC] bg-[#F8FAFA] px-4 py-2.5 sm:px-6">
+            <div class="flex items-center justify-between gap-3 border-b border-[#E7ECEC] bg-[#F8FAFA] px-4 py-2.5 sm:px-6">
                 <div class="flex min-w-0 items-center gap-3">
-                    <div
-                        class="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#E7ECEC] bg-[#E8F8F6]">
+                    <div class="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#E7ECEC] bg-[#E8F8F6]">
                         @if ($hasProductImage)
                             <img src="{{ Storage::url($conversation->product_image) }}" alt="{{ $productName }}"
                                 class="h-full w-full object-cover"
@@ -119,8 +120,7 @@
                     </div>
 
                     <div class="min-w-0">
-                        <span
-                            class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#89999C]">
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#89999C]">
                             Membahas Produk
                         </span>
                         <span class="block truncate text-xs font-bold text-[#182B30] sm:text-sm">
@@ -133,8 +133,8 @@
                     <a href="{{ route('marketplace.show', $conversation->product->slug) }}"
                         class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#C6EAE4] bg-white px-3 py-1.5 text-[11px] font-bold text-[#087F83] transition hover:border-[#08BDB5] hover:bg-[#E8F8F6] sm:hidden">
                         <span>Produk</span>
-                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14" />
                             <path d="m12 5 7 7-7 7" />
                         </svg>
@@ -180,13 +180,14 @@
                             </div>
                         @endif
 
-                        <div class="flex {{ $isMine ? 'justify-end' : 'justify-start' }}"
-                            data-message-id="{{ $message->id }}" data-message-date="{{ $dateKey }}">
+                        <div class="flex {{ $isMine ? 'justify-end' : 'justify-start' }}" data-message-id="{{ $message->id }}"
+                            data-message-date="{{ $dateKey }}">
 
                             <div
                                 class="max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm sm:max-w-[72%] {{ $isMine ? 'rounded-br-md bg-gradient-to-br from-[#089B96] to-[#087F83] text-white shadow-[#087F83]/15' : 'rounded-bl-md border border-[#E7ECEC] bg-white text-[#182B30] shadow-[#182B30]/[0.03]' }}">
 
-                                <div class="break-words whitespace-pre-wrap text-sm leading-relaxed">{{ $message->message }}</div>
+                                <div class="break-words whitespace-pre-wrap text-sm leading-relaxed">{{ $message->message }}
+                                </div>
 
                                 <div
                                     class="mt-1.5 flex items-center justify-end gap-1 text-[10px] font-medium {{ $isMine ? 'text-white/75' : 'text-[#89999C]' }}">
@@ -198,12 +199,11 @@
                         </div>
 
                     @empty
-                        <div id="empty-message"
-                            class="flex h-full flex-col items-center justify-center px-6 py-12 text-center">
+                        <div id="empty-message" class="flex h-full flex-col items-center justify-center px-6 py-12 text-center">
                             <div
                                 class="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl border border-[#C6EAE4] bg-white text-[#087F83] shadow-sm">
-                                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                                     <path d="M8 10h.01" />
                                     <path d="M12 10h.01" />
@@ -225,8 +225,8 @@
                 {{-- Tombol Scroll ke Bawah saat ada pesan baru --}}
                 <button type="button" id="scroll-bottom-btn"
                     class="absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-[#C6EAE4] bg-white px-4 py-2 text-xs font-bold text-[#087F83] shadow-lg shadow-[#182B30]/10 transition hover:bg-[#E8F8F6]">
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 5v14" />
                         <path d="m19 12-7 7-7-7" />
                     </svg>
@@ -241,8 +241,8 @@
                 {{-- Pesan Error --}}
                 <div id="chat-error"
                     class="mb-2.5 hidden items-center gap-2 rounded-xl border border-red-200 bg-red-50/90 px-3.5 py-2 text-xs font-medium text-red-600">
-                    <svg class="h-4 w-4 shrink-0 text-red-500" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="h-4 w-4 shrink-0 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10" />
                         <line x1="12" x2="12" y1="8" y2="12" />
                         <line x1="12" x2="12.01" y1="16" y2="16" />
@@ -264,15 +264,13 @@
                     <button type="submit" id="send-button" aria-label="Kirim pesan"
                         class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#08BDB5] to-[#087F83] px-5 text-sm font-bold text-white shadow-md shadow-[#08BDB5]/25 transition-all hover:-translate-y-0.5 hover:from-[#087F83] hover:to-[#044B4E] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:px-6">
                         <svg id="send-spinner" class="hidden h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                stroke-width="4"></circle>
-                            <path class="opacity-75" fill="currentColor"
-                                d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                         </svg>
                         <span class="hidden sm:inline">Kirim</span>
-                        <svg id="send-icon" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                            stroke-linejoin="round">
+                        <svg id="send-icon" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m22 2-7 20-4-9-9-4Z" />
                             <path d="M22 2 11 13" />
                         </svg>
@@ -293,7 +291,7 @@
 
     {{-- JavaScript Chat --}}
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             const currentUserId = Number(@json(auth()->id()));
 
@@ -444,11 +442,10 @@
                 wrapper.dataset.messageDate = getLocalDateKey(safeDate);
 
                 const bubble = document.createElement('div');
-                bubble.className = `max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm sm:max-w-[72%] ${
-                    isMine
+                bubble.className = `max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm sm:max-w-[72%] ${isMine
                         ? 'rounded-br-md bg-gradient-to-br from-[#089B96] to-[#087F83] text-white shadow-[#087F83]/15'
                         : 'rounded-bl-md border border-[#E7ECEC] bg-white text-[#182B30] shadow-[#182B30]/[0.03]'
-                }`;
+                    }`;
 
                 const text = document.createElement('div');
                 text.className = 'break-words whitespace-pre-wrap text-sm leading-relaxed';
@@ -456,9 +453,8 @@
                 text.textContent = message.message;
 
                 const timeRow = document.createElement('div');
-                timeRow.className = `mt-1.5 flex items-center justify-end gap-1 text-[10px] font-medium ${
-                    isMine ? 'text-white/75' : 'text-[#89999C]'
-                }`;
+                timeRow.className = `mt-1.5 flex items-center justify-end gap-1 text-[10px] font-medium ${isMine ? 'text-white/75' : 'text-[#89999C]'
+                    }`;
 
                 const timeSpan = document.createElement('span');
                 timeSpan.textContent = safeDate
@@ -506,7 +502,7 @@
 
                     const data = await response.json();
                     if (Array.isArray(data.messages)) {
-                        data.messages.forEach(function(msg) {
+                        data.messages.forEach(function (msg) {
                             appendMessage(msg, false);
                         });
                     }
@@ -519,7 +515,7 @@
 
             // Auto-resize & Enter untuk kirim (Shift + Enter untuk baris baru).
             input.addEventListener('input', resizeInput);
-            input.addEventListener('keydown', function(event) {
+            input.addEventListener('keydown', function (event) {
                 if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
                     event.preventDefault();
                     if (typeof form.requestSubmit === 'function') {
@@ -531,18 +527,18 @@
             });
 
             // Sembunyikan tombol pesan baru ketika pengguna scroll ke bawah.
-            messagesContainer.addEventListener('scroll', function() {
+            messagesContainer.addEventListener('scroll', function () {
                 if (isNearBottom()) {
                     hideScrollButton();
                 }
             });
 
-            scrollBottomBtn?.addEventListener('click', function() {
+            scrollBottomBtn?.addEventListener('click', function () {
                 scrollToBottom(true);
             });
 
             // Mengirim pesan.
-            form.addEventListener('submit', async function(event) {
+            form.addEventListener('submit', async function (event) {
                 event.preventDefault();
 
                 const message = input.value.trim();
@@ -573,7 +569,7 @@
                         body: JSON.stringify({ message: message })
                     });
 
-                    const data = await response.json().catch(function() {
+                    const data = await response.json().catch(function () {
                         return {};
                     });
 
@@ -601,12 +597,12 @@
 
             // Polling setiap 3 detik & segarkan saat tab aktif kembali.
             pollingInterval = setInterval(fetchMessages, 3000);
-            document.addEventListener('visibilitychange', function() {
+            document.addEventListener('visibilitychange', function () {
                 if (!document.hidden) fetchMessages();
             });
 
             // Bersihkan interval ketika pengguna meninggalkan halaman.
-            window.addEventListener('beforeunload', function() {
+            window.addEventListener('beforeunload', function () {
                 clearInterval(pollingInterval);
             });
 
