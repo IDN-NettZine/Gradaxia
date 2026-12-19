@@ -19,4 +19,11 @@ class Campus extends Model
     {
         return $this->hasMany(Department::class);
     }
+
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
 }

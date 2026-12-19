@@ -25,4 +25,11 @@ class StudentProfile extends Model
     {
         return $this->belongsTo(StudyProgram::class);
     }
+
+    protected function casts(): array
+    {
+        return [
+            'enrollment_year' => 'integer',
+        ];
+    }
 }

@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\StudentVerification;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use App\Notifications\StudentVerificationStatusNotification;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class VerificationController extends Controller
 {
@@ -16,16 +18,17 @@ class VerificationController extends Controller
     public function index(Request $request)
     {
         $search = $request->query('search');
-
         $status = $request->query('status');
 
-        $allowedStatuses = ['not_submitted', 'pending', 'approved', 'rejected'];
+        $allowedStatuses = ['pending', 'approved', 'rejected'];
 
         if (!in_array($status, $allowedStatuses, true)) {
             $status = null;
         }
 
-        $verifications = StudentVerification::with(['user.studentProfile.studyProgram'])
+        $verifications = StudentVerification::with([
+            'user.studentProfile.studyProgram',
+        ])
             ->when($search, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
                     $query
@@ -34,7 +37,11 @@ class VerificationController extends Controller
                             $userQuery->where('name', 'like', "%{$search}%");
                         })
                         ->orWhereHas('user.studentProfile', function ($profileQuery) use ($search) {
-                            $profileQuery->where('student_number', 'like', "%{$search}%");
+                            $profileQuery->where(
+                                'student_number',
+                                'like',
+                                "%{$search}%"
+                            );
                         });
                 });
             })
@@ -45,7 +52,10 @@ class VerificationController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.verifications.index', compact('verifications', 'search', 'status'));
+        return view(
+            'admin.verifications.index',
+            compact('verifications', 'search', 'status')
+        );
     }
 
     /**
@@ -53,7 +63,10 @@ class VerificationController extends Controller
      */
     public function show(StudentVerification $verification)
     {
-        $verification->load(['user.studentProfile.studyProgram', 'admin']);
+        $verification->load([
+            'user.studentProfile.studyProgram',
+            'admin',
+        ]);
 
         return view('admin.verifications.show', compact('verification'));
     }
@@ -69,10 +82,14 @@ class VerificationController extends Controller
 
         abort_unless($disk->exists($verification->ktm_path), 404);
 
-        return $disk->response($verification->ktm_path, 'dokumen-ktm', [
-            'Content-Disposition' => 'inline',
-            'X-Content-Type-Options' => 'nosniff',
-        ]);
+        return $disk->response(
+            $verification->ktm_path,
+            'dokumen-ktm',
+            [
+                'Content-Disposition' => 'inline',
+                'X-Content-Type-Options' => 'nosniff',
+            ]
+        );
     }
 
     /**
@@ -80,50 +97,164 @@ class VerificationController extends Controller
      */
     public function approve(StudentVerification $verification)
     {
-        abort_unless($verification->status === 'pending', 403);
+        $result = DB::transaction(function () use ($verification) {
+            $lockedVerification = StudentVerification::query()
+                ->with('user')
+                ->lockForUpdate()
+                ->findOrFail($verification->id);
 
-        if (!$verification->campus_email_verified_at) {
-            return back()->with('error', 'Email kampus belum diverifikasi.');
+            if ($lockedVerification->status !== 'pending') {
+                return [
+                    'error' => 'Pengajuan ini sudah diproses sebelumnya.',
+                ];
+            }
+
+            if (!$lockedVerification->campus_email_verified_at) {
+                return [
+                    'error' => 'Email kampus belum diverifikasi.',
+                ];
+            }
+
+            if (
+                !$lockedVerification->ktm_path ||
+                !Storage::disk('local')->exists($lockedVerification->ktm_path)
+            ) {
+                return [
+                    'error' => 'Dokumen KTM tidak ditemukan.',
+                ];
+            }
+
+            $lockedVerification->update([
+                'status' => 'approved',
+                'admin_id' => auth()->id(),
+                'reviewed_at' => now(),
+                'rejection_reason' => null,
+            ]);
+
+            return [
+                'verification' => $lockedVerification,
+                'user' => $lockedVerification->user,
+            ];
+        }, 3);
+
+        if (isset($result['error'])) {
+            return back()->with('error', $result['error']);
         }
 
-        if (!$verification->ktm_path || !Storage::disk('local')->exists($verification->ktm_path)) {
-            return back()->with('error', 'Dokumen KTM tidak ditemukan.');
+        /*
+         * Notifikasi dikirim setelah transaksi berhasil.
+         * Kegagalan notifikasi tidak membatalkan keputusan admin.
+         */
+        $notificationFailed = false;
+
+        try {
+            $result['user']->notify(
+                new StudentVerificationStatusNotification('approved')
+            );
+        } catch (Throwable $e) {
+            report($e);
+            $notificationFailed = true;
         }
 
-        $verification->update([
-            'status' => 'approved',
-            'admin_id' => auth()->id(),
-            'reviewed_at' => now(),
-            'rejection_reason' => null,
-        ]);
+        $redirect = redirect()
+            ->route(
+                'admin.verifications.show',
+                $result['verification']->id
+            )
+            ->with(
+                'success',
+                'Pengajuan verifikasi berhasil disetujui.'
+            );
 
-        // Kirim notifikasi kepada mahasiswa.
-        $verification->user->notify(new StudentVerificationStatusNotification('approved'));
+        if ($notificationFailed) {
+            $redirect->with(
+                'warning',
+                'Keputusan berhasil disimpan, tetapi notifikasi mahasiswa gagal dikirim.'
+            );
+        }
 
-        return redirect()->route('admin.verifications.show', $verification->id)->with('success', 'Pengajuan verifikasi berhasil disetujui.');
+        return $redirect;
     }
 
     /**
      * Menolak pengajuan verifikasi KTM.
      */
-    public function reject(Request $request, StudentVerification $verification)
-    {
+    public function reject(
+        Request $request,
+        StudentVerification $verification
+    ) {
         $validated = $request->validate([
-            'rejection_reason' => ['required', 'string', 'min:10', 'max:1000'],
+            'rejection_reason' => [
+                'required',
+                'string',
+                'min:10',
+                'max:1000',
+            ],
         ]);
 
-        abort_unless($verification->status === 'pending', 403);
+        $result = DB::transaction(function () use ($verification, $validated) {
+            $lockedVerification = StudentVerification::query()
+                ->with('user')
+                ->lockForUpdate()
+                ->findOrFail($verification->id);
 
-        $verification->update([
-            'status' => 'rejected',
-            'admin_id' => auth()->id(),
-            'reviewed_at' => now(),
-            'rejection_reason' => $validated['rejection_reason'],
-        ]);
+            if ($lockedVerification->status !== 'pending') {
+                return [
+                    'error' => 'Pengajuan ini sudah diproses sebelumnya.',
+                ];
+            }
 
-        // Kirim notifikasi beserta alasan penolakan.
-        $verification->user->notify(new StudentVerificationStatusNotification('rejected', $validated['rejection_reason']));
+            $lockedVerification->update([
+                'status' => 'rejected',
+                'admin_id' => auth()->id(),
+                'reviewed_at' => now(),
+                'rejection_reason' => $validated['rejection_reason'],
+            ]);
 
-        return redirect()->route('admin.verifications.show', $verification->id)->with('success', 'Pengajuan verifikasi berhasil ditolak.');
+            return [
+                'verification' => $lockedVerification,
+                'user' => $lockedVerification->user,
+            ];
+        }, 3);
+
+        if (isset($result['error'])) {
+            return back()->with('error', $result['error']);
+        }
+
+        /*
+         * Notifikasi dikirim setelah transaksi berhasil.
+         */
+        $notificationFailed = false;
+
+        try {
+            $result['user']->notify(
+                new StudentVerificationStatusNotification(
+                    'rejected',
+                    $validated['rejection_reason']
+                )
+            );
+        } catch (Throwable $e) {
+            report($e);
+            $notificationFailed = true;
+        }
+
+        $redirect = redirect()
+            ->route(
+                'admin.verifications.show',
+                $result['verification']->id
+            )
+            ->with(
+                'success',
+                'Pengajuan verifikasi berhasil ditolak.'
+            );
+
+        if ($notificationFailed) {
+            $redirect->with(
+                'warning',
+                'Keputusan berhasil disimpan, tetapi notifikasi mahasiswa gagal dikirim.'
+            );
+        }
+
+        return $redirect;
     }
 }

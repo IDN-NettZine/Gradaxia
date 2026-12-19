@@ -5,21 +5,21 @@ namespace App\Http\Controllers\Account;
 use App\Http\Controllers\Controller;
 use App\Models\StudyProgram;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ProfileController extends Controller
 {
     public function edit(Request $request)
     {
         $user = $request->user();
-
         $profile = $user->studentProfile;
 
         $studyPrograms = StudyProgram::with('department')
             ->orderBy('name')
             ->get();
 
-        // Menghitung kelengkapan profil
         $completedFields = 0;
 
         if ($profile) {
@@ -37,17 +37,29 @@ class ProfileController extends Controller
 
         $profileProgress = (int) (($completedFields / 4) * 100);
 
+        $verification = $user->studentVerification;
+
+        $identityLocked = $verification &&
+            in_array($verification->status, ['pending', 'approved']);
+
         return view('account.profile.edit', compact(
             'profile',
             'studyPrograms',
             'profileProgress',
-            'completedFields'
+            'completedFields',
+            'identityLocked'
         ));
     }
 
     public function update(Request $request)
     {
-        $profile = $request->user()->studentProfile;
+        $user = $request->user();
+        $profile = $user->studentProfile;
+
+        $verification = $user->studentVerification;
+
+        $identityLocked = $verification &&
+            in_array($verification->status, ['pending', 'approved']);
 
         $validated = $request->validate([
             'student_number' => [
@@ -75,12 +87,62 @@ class ProfileController extends Controller
                 'min:2000',
                 'max:' . (date('Y') + 1),
             ],
+
+            'avatar' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
         ]);
 
-        $request->user()->studentProfile()->updateOrCreate(
-            [],
-            $validated
-        );
+        if ($identityLocked && $profile) {
+            $identityChanged =
+                $profile->student_number !== $validated['student_number'] ||
+                (int) $profile->study_program_id !== (int) $validated['study_program_id'] ||
+                (int) $profile->enrollment_year !== (int) ($validated['enrollment_year'] ?? 0);
+
+            if ($identityChanged) {
+                throw ValidationException::withMessages([
+                    'student_number' => 'NIM, program studi, dan tahun masuk tidak dapat diubah selama atau setelah proses verifikasi.',
+                ]);
+            }
+        }
+
+        // Data profil mahasiswa.
+        $profileData = collect($validated)
+            ->except('avatar')
+            ->toArray();
+
+        $oldAvatar = $profile?->avatar_path;
+        $newAvatar = null;
+
+        // Upload foto profil baru jika tersedia.
+        if ($request->hasFile('avatar')) {
+            $newAvatar = $request->file('avatar')
+                ->store('avatars', 'public');
+
+            $profileData['avatar_path'] = $newAvatar;
+        }
+
+        try {
+            $user->studentProfile()->updateOrCreate(
+                [],
+                $profileData
+            );
+        } catch (\Throwable $exception) {
+            // Hapus file baru jika penyimpanan database gagal.
+            if ($newAvatar) {
+                Storage::disk('public')->delete($newAvatar);
+            }
+
+            throw $exception;
+        }
+
+        // Hapus foto lama setelah foto baru berhasil disimpan.
+        if ($newAvatar && $oldAvatar && $oldAvatar !== $newAvatar) {
+            Storage::disk('public')->delete($oldAvatar);
+        }
 
         return redirect()
             ->route('account.profile.edit')
